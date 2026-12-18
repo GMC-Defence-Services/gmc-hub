@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GMC Hub — Supervisor Control Dashboard</title>
+  <meta name="description" content="Dashboard operativa riservata ai supervisori GMC Defence Services." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GMC Hub" />
+  <link rel="icon" type="image/png" href="./assets/gmc_crest_light.png" />
+  <link rel="apple-touch-icon" href="./assets/gmc_crest_light.png" />
+  <meta property="og:title" content="GMC Hub — Supervisor Control Dashboard" />
+  <meta property="og:description" content="Accesso riservato ai supervisori GMC Defence Services." />
+  <meta property="og:image" content="https://gmc-defence-services.github.io/gmc-hub/assets/gmc_crest_light.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gmc-red: #ee001f;
+      --gmc-red-dark: #c40019;
+      --gmc-dark: #1e1e1e;
+      --gmc-dark-2: #2a2a2a;
+      --gmc-bg: #f9f9f9;
+      --gmc-card: #ffffff;
+      --gmc-border: #e5e7eb;
+      --gmc-text: #1e1e1e;
+      --gmc-muted: #6b7280;
+      --gmc-wa: #16a34a;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--gmc-bg);
+      color: var(--gmc-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--gmc-dark);
+      color: #fff;
+      border-bottom: 3px solid var(--gmc-red);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .badge-hub {
+      display: inline-block;
+      background: var(--gmc-red);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: none;
+    }
+    .btn-logout:active { background: rgba(255,255,255,0.12); }
+
+    /* ===== LOGIN VIEW ===== */
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--gmc-card);
+      border: 1px solid var(--gmc-border);
+      border-top: 4px solid var(--gmc-red);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .auth-card h1 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .auth-card p {
+      font-size: 13px;
+      color: var(--gmc-muted);
+      margin-bottom: 18px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--gmc-text);
+    }
+    .field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--gmc-red); }
+    .btn-primary {
+      width: 100%;
+      background: var(--gmc-red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:active { background: var(--gmc-red-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-error {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 9px 11px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* ===== MAIN HUB ===== */
+    .main {
+      display: none;
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 32px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gmc-border);
+      background: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .search-box input:focus { border-color: var(--gmc-red); }
+
+    .pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid var(--gmc-border);
+      color: var(--gmc-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--gmc-dark);
+      color: #fff;
+      border-color: var(--gmc-dark);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gmc-muted);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gmc-red);
+      display: inline-block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      background: var(--gmc-card);
+      border: 1px solid var(--gmc-border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .card.dark {
+      background: var(--gmc-dark);
+      color: #fff;
+      border-color: #333;
+      border-left: 4px solid var(--gmc-red);
+    }
+    .card.soon {
+      opacity: 0.68;
+      background: #f3f4f6;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+    .badge.attivo { background: #dcfce7; color: #166534; }
+    .badge.aggiornato { background: #dbeafe; color: #1e40af; }
+    .badge.login { background: var(--gmc-red); color: #fff; }
+    .badge.soon { background: #d1d5db; color: #374151; }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #9ca3af;
+      padding: 2px 4px;
+    }
+    .star-btn.pinned { color: #f59e0b; }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--gmc-muted);
+      line-height: 1.4;
+    }
+    .card.dark .card-desc { color: #d1d5db; }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--gmc-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .card.dark .card-meta { color: #9ca3af; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .actions.single {
+      grid-template-columns: 1fr;
+    }
+    .btn-act {
+      border: 1px solid var(--gmc-border);
+      background: #f9fafb;
+      color: var(--gmc-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-act:active { transform: scale(0.98); }
+    .btn-act.wa {
+      background: var(--gmc-wa);
+      border-color: var(--gmc-wa);
+      color: #fff;
+    }
+    .btn-act.open {
+      background: var(--gmc-dark);
+      border-color: var(--gmc-dark);
+      color: #fff;
+    }
+    .btn-act.tool {
+      background: var(--gmc-red);
+      border-color: var(--gmc-red);
+      color: #fff;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ===== HEAD QUARTER FOOTER ===== */
+    .hq-box {
+      margin-top: 26px;
+      background: var(--gmc-dark);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      border-top: 3px solid var(--gmc-red);
+    }
+    .hq-box h2 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hq-box p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .hq-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .hq-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--gmc-dark-2);
+      border: 1px solid #404040;
+    }
+    .hq-btn.wa {
+      background: var(--gmc-wa);
+      border-color: var(--gmc-wa);
+    }
+    .footer-info {
+      text-align: center;
+      font-size: 11px;
+      color: var(--gmc-muted);
+      margin-top: 14px;
+    }
+
+    /* ===== MODAL QR ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      color: var(--gmc-text);
+      width: 100%;
+      max-width: 340px;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .modal p { font-size: 12px; color: var(--gmc-muted); margin-bottom: 14px; word-break: break-all; }
+    .qr-frame {
+      background: #fff;
+      border: 2px solid #1e1e1e;
+      border-radius: 12px;
+      padding: 12px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .qr-frame img { display: block; width: 220px; height: 220px; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <div class="brand-meta">
+          <span class="badge-hub">Supervisor Hub</span>
+          <span class="brand-sub">Your Strategic Security Partner</span>
+        </div>
+      </div>
+      <button id="btnLogout" class="btn-logout" type="button">Esci</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="authSection" class="auth-wrap">
+    <div class="auth-card">
+      <h1>Accesso Riservato</h1>
+      <p>Inserisci le credenziali supervisore GMC Defence per accedere alla dashboard operativa.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="email" autocomplete="email" required placeholder="nome@gmcdefence.it" />
+        </div>
+        <div class="field">
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <button id="btnLogin" class="btn-primary" type="submit">Accedi a GMC Hub</button>
+        <div id="authError" class="auth-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="mainHub" class="main">
+    <div class="controls">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Cerca servizio, sito, strumento..." />
+      </div>
+      <div id="filterPills" class="pills"></div>
+    </div>
+
+    <div id="favoritesContainer"></div>
+    <div id="servicesContainer"></div>
+
+    <section id="hqBox" class="hq-box" style="display:none;">
+      <h2 id="hqTitle">Head Quarter</h2>
+      <p id="hqNote">Linea fissa e WhatsApp operativo</p>
+      <div class="hq-actions">
+        <a id="hqPhoneLink" class="hq-btn" href="#">Chiama</a>
+        <a id="hqWaLink" class="hq-btn wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </section>
+
+    <div id="footerInfo" class="footer-info">GMC Hub v1.0</div>
+  </main>
+
+  <!-- QR MODAL -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="qrTitle">QR Code</h3>
+      <p id="qrUrl"></p>
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR Code" />
+      </div>
+      <button id="btnCloseQr" class="btn-primary" type="button">Chiudi</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // Placeholder sostituito automaticamente dallo script di setup
+    const firebaseConfig = {
+            apiKey: "AIzaSyCq9ZiemTK1Xfw8VK14Rompuf2iCu_bJcg",
+            authDomain: "gmc-flash-briefing.firebaseapp.com",
+            projectId: "gmc-flash-briefing",
+            storageBucket: "gmc-flash-briefing.firebasestorage.app",
+            messagingSenderId: "978730957450",
+            appId: "1:978730957450:web:7f9a909a0f324a2e848b73",
+            measurementId: "G-MJM4D7C5XN"
+        };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authSection = document.getElementById("authSection");
+    const mainHub = document.getElementById("mainHub");
+    const btnLogout = document.getElementById("btnLogout");
+    const loginForm = document.getElementById("loginForm");
+    const authError = document.getElementById("authError");
+    const btnLogin = document.getElementById("btnLogin");
+    const searchInput = document.getElementById("searchInput");
+    const filterPills = document.getElementById("filterPills");
+    const favoritesContainer = document.getElementById("favoritesContainer");
+    const servicesContainer = document.getElementById("servicesContainer");
+    const qrModal = document.getElementById("qrModal");
+    const qrTitle = document.getElementById("qrTitle");
+    const qrUrl = document.getElementById("qrUrl");
+    const qrImage = document.getElementById("qrImage");
+    const btnCloseQr = document.getElementById("btnCloseQr");
+    const toastEl = document.getElementById("toast");
+
+    const FAV_KEY = "gmc_hub_favorites_v1";
+    let hubData = { services: [] };
+    let activeCategory = "Tutti";
+    let favorites = loadFavorites();
+
+    function loadFavorites() {
+      try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveFavorites() {
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+    }
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+        showToast("Rimosso dai preferiti");
+      } else {
+        favorites.push(id);
+        showToast("Aggiunto ai preferiti");
+      }
+      saveFavorites();
+      render();
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function badgeClass(badge) {
+      const b = String(badge || "").toUpperCase();
+      if (b === "ATTIVO") return "attivo";
+      if (b === "AGGIORNATO") return "aggiornato";
+      if (b === "LOGIN" || b === "INTERNO") return "login";
+      if (b.includes("PREPARAZIONE")) return "soon";
+      return "";
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+    }
+
+    function openQr(title, url) {
+      qrTitle.textContent = title;
+      qrUrl.textContent = url;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=1&data=${encodeURIComponent(url)}`;
+      qrModal.classList.add("open");
+    }
+
+    btnCloseQr.addEventListener("click", () => qrModal.classList.remove("open"));
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    function buildCard(item) {
+      const isFav = favorites.includes(item.id);
+      const card = document.createElement("article");
+      card.className = "card" + (item.highlight ? " dark" : "") + (item.tipo === "soon" ? " soon" : "");
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge ${badgeClass(item.badge)}">${esc(item.badge || "")}</span>
+          </div>
+          ${item.tipo !== "soon" ? `<button class="star-btn ${isFav ? "pinned" : ""}" type="button" aria-label="Preferito" title="Preferito">${isFav ? "★" : "☆"}</button>` : ""}
+        </div>
+        <div>
+          <h3>${esc(item.titolo)}</h3>
+          <p class="card-desc">${esc(item.descrizione)}</p>
+        </div>
+        <div class="card-meta">
+          <span>${esc(item.meta || "")}</span>
+          ${item.updated && item.updated !== "—" ? `<span>• Agg. ${esc(item.updated)}</span>` : ""}
+        </div>
+      `;
+
+      const star = card.querySelector(".star-btn");
+      if (star) star.addEventListener("click", () => toggleFavorite(item.id));
+
+      const actions = document.createElement("div");
+
+      if (item.tipo === "shareable") {
+        actions.className = "actions";
+        const waText = item.whatsapp || item.url;
+
+        const btnWa = document.createElement("a");
+        btnWa.className = "btn-act wa";
+        btnWa.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+        btnWa.target = "_blank";
+        btnWa.rel = "noopener";
+        btnWa.textContent = "WhatsApp";
+
+        const btnCopyMsg = document.createElement("button");
+        btnCopyMsg.type = "button";
+        btnCopyMsg.className = "btn-act";
+        btnCopyMsg.textContent = "Copia Msg";
+        btnCopyMsg.addEventListener("click", () => copyText(waText, "Messaggio copiato!"));
+
+        const btnCopyLink = document.createElement("button");
+        btnCopyLink.type = "button";
+        btnCopyLink.className = "btn-act";
+        btnCopyLink.textContent = "Copia Link";
+        btnCopyLink.addEventListener("click", () => copyText(item.url, "Link copiato!"));
+
+        const btnShare = document.createElement("button");
+        btnShare.type = "button";
+        btnShare.className = "btn-act";
+        btnShare.textContent = "Condividi";
+        btnShare.addEventListener("click", async () => {
+          if (navigator.share) {
+            try { await navigator.share({ title: item.titolo, text: waText, url: item.url }); }
+            catch {}
+          } else {
+            copyText(item.url, "Link copiato!");
+          }
+        });
+
+        const btnQr = document.createElement("button");
+        btnQr.type = "button";
+        btnQr.className = "btn-act";
+        btnQr.textContent = "QR Code";
+        btnQr.addEventListener("click", () => openQr(item.titolo, item.url));
+
+        const btnOpen = document.createElement("a");
+        btnOpen.className = "btn-act open";
+        btnOpen.href = item.url;
+        btnOpen.target = "_blank";
+        btnOpen.rel = "noopener";
+        btnOpen.textContent = "Apri";
+
+        actions.append(btnWa, btnCopyMsg, btnCopyLink, btnShare, btnQr, btnOpen);
+      } else if (item.tipo === "tool") {
+        actions.className = "actions single";
+        const btnOpen = document.createElement("a");
+        btnOpen.className = "btn-act tool";
+        btnOpen.href = item.url;
+        btnOpen.target = "_blank";
+        btnOpen.rel = "noopener";
+        btnOpen.textContent = "Apri Strumento";
+        actions.appendChild(btnOpen);
+      } else {
+        actions.className = "actions single";
+        const btnSoon = document.createElement("button");
+        btnSoon.type = "button";
+        btnSoon.className = "btn-act";
+        btnSoon.disabled = true;
+        btnSoon.textContent = "In preparazione";
+        actions.appendChild(btnSoon);
+      }
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderPills(categories) {
+      filterPills.innerHTML = "";
+      ["Tutti", ...categories].forEach(cat => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (activeCategory === cat ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          activeCategory = cat;
+          render();
+        });
+        filterPills.appendChild(b);
+      });
+    }
+
+    function renderHeadQuarter() {
+      const hq = hubData.headQuarter;
+      const box = document.getElementById("hqBox");
+      if (!hq) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      document.getElementById("hqTitle").textContent = hq.label || "Head Quarter";
+      document.getElementById("hqNote").textContent = hq.note || "";
+      const phoneLink = document.getElementById("hqPhoneLink");
+      phoneLink.href = `tel:${hq.phone}`;
+      phoneLink.textContent = `Chiama ${hq.phoneDisplay || hq.phone}`;
+      const waLink = document.getElementById("hqWaLink");
+      waLink.href = `https://wa.me/${hq.whatsapp}`;
+      waLink.textContent = `WA ${hq.whatsappDisplay || hq.whatsapp}`;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const all = hubData.services || [];
+      const categories = [...new Set(all.map(s => s.categoria))];
+      renderPills(categories);
+
+      const filtered = all.filter(s => {
+        const matchCat = activeCategory === "Tutti" || s.categoria === activeCategory;
+        const hay = `${s.titolo} ${s.descrizione} ${s.categoria} ${s.meta}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
+      });
+
+      // Preferiti pinnati
+      favoritesContainer.innerHTML = "";
+      const favItems = filtered.filter(s => favorites.includes(s.id) && s.tipo !== "soon");
+      if (favItems.length > 0 && activeCategory === "Tutti" && !q) {
+        const t = document.createElement("div");
+        t.className = "section-title";
+        t.innerHTML = `<span class="dot"></span> Preferiti`;
+        const g = document.createElement("div");
+        g.className = "grid";
+        favItems.forEach(item => g.appendChild(buildCard(item)));
+        favoritesContainer.append(t, g);
+      }
+
+      // Sezioni per categoria
+      servicesContainer.innerHTML = "";
+      categories.forEach(cat => {
+        const items = filtered.filter(s => s.categoria === cat);
+        if (!items.length) return;
+        const t = document.createElement("div");
+        t.className = "section-title";
+        t.textContent = cat;
+        const g = document.createElement("div");
+        g.className = "grid";
+        items.forEach(item => g.appendChild(buildCard(item)));
+        servicesContainer.append(t, g);
+      });
+
+      document.getElementById("footerInfo").textContent =
+        `GMC Hub v${hubData.version || "1.0"} • Agg. ${hubData.updatedAt || ""}`;
+    }
+
+    async function loadServices() {
+      try {
+        const res = await fetch(`./services.json?t=${Date.now()}`, { cache: "no-store" });
+        hubData = await res.json();
+        renderHeadQuarter();
+        render();
+      } catch (err) {
+        servicesContainer.innerHTML = `<p style="color:#b91c1c;font-size:13px;">Errore nel caricamento di services.json.</p>`;
+      }
+    }
+
+    searchInput.addEventListener("input", render);
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.style.display = "none";
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Verifica...";
+      try {
+        const email = document.getElementById("emailInput").value.trim();
+        const pass = document.getElementById("passwordInput").value;
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        authError.textContent = "Credenziali non valide o accesso non autorizzato.";
+        authError.style.display = "block";
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Accedi a GMC Hub";
+      }
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authSection.style.display = "none";
+        mainHub.style.display = "block";
+        btnLogout.style.display = "inline-block";
+        loadServices();
+      } else {
+        authSection.style.display = "flex";
+        mainHub.style.display = "none";
+        btnLogout.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

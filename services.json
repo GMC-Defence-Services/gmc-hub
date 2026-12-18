@@ -1,0 +1,106 @@
+{
+  "version": "1.0",
+  "updatedAt": "18/12/2026",
+  "headQuarter": {
+    "label": "Head Quarter",
+    "phone": "+39065506631",
+    "phoneDisplay": "06 5506631",
+    "whatsapp": "393297184601",
+    "whatsappDisplay": "329 7184601",
+    "note": "Linea fissa e WhatsApp operativo"
+  },
+  "services": [
+    {
+      "id": "welcome-gmc",
+      "categoria": "Onboarding & Base",
+      "tipo": "shareable",
+      "badge": "ATTIVO",
+      "titolo": "GMC Defence — Welcome Base",
+      "descrizione": "Onboarding generale e standard aziendali",
+      "meta": "Mobile-first • Generale",
+      "updated": "17/12/2026",
+      "url": "https://gmc-defence-services.github.io/welcome-gmc/",
+      "whatsapp": "Ciao, ecco il Welcome Pack generale GMC Defence. Ti chiediamo di prenderne visione prima di iniziare il servizio:\nhttps://gmc-defence-services.github.io/welcome-gmc/"
+    },
+    {
+      "id": "welcome-reschio",
+      "categoria": "Siti Permanenti",
+      "tipo": "shareable",
+      "badge": "AGGIORNATO",
+      "titolo": "Castello di Reschio",
+      "descrizione": "Vademecum operativo per il dispositivo di sicurezza Reschio Estate",
+      "meta": "5 tab • Regole, Divisa, Mezzi, Alloggio",
+      "updated": "18/12/2026",
+      "url": "https://gmc-defence-services.github.io/welcome-reschio/",
+      "whatsapp": "Ciao, di seguito il Welcome Pack operativo GMC Defence per Castello di Reschio. Controlla in particolare le sezioni Mezzi e Alloggio prima dell'inizio turno:\nhttps://gmc-defence-services.github.io/welcome-reschio/"
+    },
+    {
+      "id": "welcome-lincei",
+      "categoria": "Siti Permanenti",
+      "tipo": "shareable",
+      "badge": "AGGIORNATO",
+      "titolo": "Accademia Nazionale dei Lincei",
+      "descrizione": "Istruzioni operative e standard per il presidio istituzionale",
+      "meta": "Villa Farnesina • Palazzo Corsini",
+      "updated": "18/12/2026",
+      "url": "https://gmc-defence-services.github.io/welcome-lincei/",
+      "whatsapp": "Ciao, di seguito il Welcome Pack operativo GMC Defence per l'Accademia Nazionale dei Lincei. Ti chiediamo di prenderne visione prima dell'inizio del servizio:\nhttps://gmc-defence-services.github.io/welcome-lincei/"
+    },
+    {
+      "id": "welcome-eventi",
+      "categoria": "Siti Permanenti",
+      "tipo": "soon",
+      "badge": "IN PREPARAZIONE",
+      "titolo": "Welcome Eventi",
+      "descrizione": "Pacchetto base per servizi eventi e sfilate",
+      "meta": "In sviluppo",
+      "updated": "—",
+      "url": ""
+    },
+    {
+      "id": "welcome-boutique",
+      "categoria": "Siti Permanenti",
+      "tipo": "soon",
+      "badge": "IN PREPARAZIONE",
+      "titolo": "Welcome Boutique",
+      "descrizione": "Standard operativi per presidi retail e luxury",
+      "meta": "In sviluppo",
+      "updated": "—",
+      "url": ""
+    },
+    {
+      "id": "flash-briefing-admin",
+      "categoria": "Operatività Dinamica",
+      "tipo": "tool",
+      "badge": "LOGIN",
+      "highlight": true,
+      "titolo": "Flash Briefing (Admin)",
+      "descrizione": "Crea, modifica e disattiva (Kill-switch) i briefing temporanei per eventi occasionali",
+      "meta": "Firebase Firestore • Tempo reale",
+      "updated": "17/12/2026",
+      "url": "https://gmc-defence-services.github.io/flash-briefing/admin.html"
+    },
+    {
+      "id": "reschio-targhe",
+      "categoria": "Strumenti di Campo",
+      "tipo": "soon",
+      "badge": "IN PREPARAZIONE",
+      "titolo": "Reschio — Controllo Targhe",
+      "descrizione": "Dashboard cifrata AES-256 per verifica accessi veicoli (921 targhe)",
+      "meta": "Deploy GitHub Pages in arrivo",
+      "updated": "16/12/2026",
+      "url": ""
+    },
+    {
+      "id": "clickup-forms",
+      "categoria": "Moduli & Segnalazioni",
+      "tipo": "soon",
+      "badge": "IN PREPARAZIONE",
+      "titolo": "Moduli Ispezione & Report",
+      "descrizione": "Accesso rapido ai Form ClickUp per verbali, ispezioni e segnalazioni",
+      "meta": "Link da collegare",
+      "updated": "—",
+      "url": ""
+    }
+  ]
+}
