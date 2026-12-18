@@ -125,6 +125,17 @@
       "updated": "18/12/2026",
       "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4912/245J2M05XV8EZFHQXQ",
       "whatsapp": "Ciao, ecco il modulo ufficiale GMC Academy per richiedere informazioni sui nostri corsi di formazione. Verrai ricontattato al più presto dal Team:\nhttps://forms.clickup.com/90121831300/f/2kxuw0w4-4912/245J2M05XV8EZFHQXQ"
+    },
+    {
+      "id": "gmc-contacts",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "LOGIN",
+      "titolo": "Master Contact List",
+      "descrizione": "Rubrica rapida Partner & Fornitori (125 contatti) con Chiama, WhatsApp, Email",
+      "meta": "Firestore Live • Auth",
+      "updated": "18/12/2026",
+      "url": "https://gmc-defence-services.github.io/gmc-contacts/"
     }
   ]
 }
