@@ -104,15 +104,15 @@
       "whatsapp": "Ciao, ecco il modulo GMC Defence per inviare la tua candidatura e completare i dati richiesti:\nhttps://forms.clickup.com/90121831300/f/2kxuw0w4-1532/LW7XZ5AYSTNOKI3NF2"
     },
     {
-      "id": "clickup-forms",
+      "id": "clickup-ispezioni",
       "categoria": "Moduli & Segnalazioni",
-      "tipo": "soon",
-      "badge": "IN PREPARAZIONE",
-      "titolo": "Moduli Ispezione & Report",
-      "descrizione": "Accesso rapido ai Form ClickUp per verbali, ispezioni e segnalazioni",
-      "meta": "Link da collegare",
-      "updated": "—",
-      "url": ""
+      "tipo": "tool",
+      "badge": "INTERNO",
+      "titolo": "Modulo Ispezioni Siti",
+      "descrizione": "Form ClickUp per verbali e controlli ispettivi sui siti operativi",
+      "meta": "ClickUp Form • Uso interno",
+      "updated": "18/12/2026",
+      "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4072/3XX79SK0LYP9I82LAV"
     }
   ]
 }
