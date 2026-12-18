@@ -83,13 +83,13 @@
     {
       "id": "reschio-targhe",
       "categoria": "Strumenti di Campo",
-      "tipo": "soon",
-      "badge": "IN PREPARAZIONE",
+      "tipo": "tool",
+      "badge": "ATTIVO",
       "titolo": "Reschio — Controllo Targhe",
       "descrizione": "Dashboard cifrata AES-256 per verifica accessi veicoli (921 targhe)",
       "meta": "Deploy GitHub Pages in arrivo",
-      "updated": "16/12/2026",
-      "url": ""
+      "updated": "18/12/2026",
+      "url": "https://gmc-defence-services.github.io/reschio-targhe/"
     },
     {
       "id": "clickup-candidature",
