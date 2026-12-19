@@ -17,7 +17,7 @@
       "badge": "ATTIVO",
       "titolo": "GMC Defence — Welcome Base",
       "descrizione": "Onboarding generale e standard aziendali",
-      "meta": "Mobile-first • Generale",
+      "meta": "PUBBLICO",
       "updated": "17/12/2026",
       "url": "https://gmc-defence-services.github.io/welcome-gmc/",
       "whatsapp": "Ciao, ecco il Welcome Pack generale GMC Defence. Ti chiediamo di prenderne visione prima di iniziare il servizio:\nhttps://gmc-defence-services.github.io/welcome-gmc/"
@@ -29,7 +29,7 @@
       "badge": "AGGIORNATO",
       "titolo": "Castello di Reschio",
       "descrizione": "Vademecum operativo per il dispositivo di sicurezza Reschio Estate",
-      "meta": "5 tab • Regole, Divisa, Mezzi, Alloggio",
+      "meta": "PUBBLICO",
       "updated": "18/12/2026",
       "url": "https://gmc-defence-services.github.io/welcome-reschio/",
       "whatsapp": "Ciao, di seguito il Welcome Pack operativo GMC Defence per Castello di Reschio. Controlla in particolare le sezioni Mezzi e Alloggio prima dell'inizio turno:\nhttps://gmc-defence-services.github.io/welcome-reschio/"
@@ -41,7 +41,7 @@
       "badge": "AGGIORNATO",
       "titolo": "Accademia Nazionale dei Lincei",
       "descrizione": "Istruzioni operative e standard per il presidio istituzionale",
-      "meta": "Villa Farnesina • Palazzo Corsini",
+      "meta": "PUBBLICO",
       "updated": "18/12/2026",
       "url": "https://gmc-defence-services.github.io/welcome-lincei/",
       "whatsapp": "Ciao, di seguito il Welcome Pack operativo GMC Defence per l'Accademia Nazionale dei Lincei. Ti chiediamo di prenderne visione prima dell'inizio del servizio:\nhttps://gmc-defence-services.github.io/welcome-lincei/"
@@ -76,7 +76,7 @@
       "highlight": true,
       "titolo": "Flash Briefing (Admin)",
       "descrizione": "Crea, modifica e disattiva (Kill-switch) i briefing temporanei per eventi occasionali",
-      "meta": "Firebase Firestore • Tempo reale",
+      "meta": "RISERVATO",
       "updated": "17/12/2026",
       "url": "https://gmc-defence-services.github.io/flash-briefing/admin.html"
     },
@@ -87,7 +87,7 @@
       "badge": "ATTIVO",
       "titolo": "Reschio — Controllo Targhe",
       "descrizione": "Dashboard cifrata AES-256 per verifica accessi veicoli (921 targhe)",
-      "meta": "Deploy GitHub Pages in arrivo",
+      "meta": "RISERVATO",
       "updated": "18/12/2026",
       "url": "https://gmc-defence-services.github.io/reschio-targhe/"
     },
@@ -98,7 +98,7 @@
       "badge": "ATTIVO",
       "titolo": "Modulo Candidature (HR)",
       "descrizione": "Form ClickUp da inviare al volo ai candidati (collegato ai colloqui)",
-      "meta": "ClickUp Form • Automatico",
+      "meta": "PUBBLICO",
       "updated": "18/12/2026",
       "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-1532/LW7XZ5AYSTNOKI3NF2",
       "whatsapp": "Ciao, ecco il modulo GMC Defence per inviare la tua candidatura e completare i dati richiesti:\nhttps://forms.clickup.com/90121831300/f/2kxuw0w4-1532/LW7XZ5AYSTNOKI3NF2"
@@ -110,7 +110,7 @@
       "badge": "INTERNO",
       "titolo": "Modulo Ispezioni Siti",
       "descrizione": "Form ClickUp per verbali e controlli ispettivi sui siti operativi",
-      "meta": "ClickUp Form • Uso interno",
+      "meta": "RISERVATO",
       "updated": "18/12/2026",
       "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4072/3XX79SK0LYP9I82LAV"
     },
@@ -121,7 +121,7 @@
       "badge": "ATTIVO",
       "titolo": "GMC Academy — Info Corsi",
       "descrizione": "Form ClickUp pubblico per richiedere informazioni sui corsi di formazione",
-      "meta": "ClickUp Form • Pubblico",
+      "meta": "PUBBLICO",
       "updated": "18/12/2026",
       "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4912/245J2M05XV8EZFHQXQ",
       "whatsapp": "Ciao, ecco il modulo ufficiale GMC Academy per richiedere informazioni sui nostri corsi di formazione. Verrai ricontattato al più presto dal Team:\nhttps://forms.clickup.com/90121831300/f/2kxuw0w4-4912/245J2M05XV8EZFHQXQ"
@@ -133,7 +133,7 @@
       "badge": "LOGIN",
       "titolo": "Master Contact List",
       "descrizione": "Rubrica rapida Partner & Fornitori (125 contatti) con Chiama, WhatsApp, Email",
-      "meta": "Firestore Live • Auth",
+      "meta": "RISERVATO",
       "updated": "18/12/2026",
       "url": "https://gmc-defence-services.github.io/gmc-contacts/"
     }
