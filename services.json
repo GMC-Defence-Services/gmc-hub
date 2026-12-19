@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "18/12/2026",
+  "updatedAt": "19/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -10,6 +10,18 @@
     "note": "Linea fissa e WhatsApp operativo"
   },
   "services": [
+    {
+      "id": "guida-supervisori",
+      "categoria": "Guida & Onboarding Supervisori",
+      "tipo": "tool",
+      "badge": "GUIDA",
+      "highlight": true,
+      "titolo": "GMC Hub — Guida Operativa Supervisori",
+      "descrizione": "Panoramica tools attivi, regole d'uso sul campo e roadmap futura",
+      "meta": "RISERVATO",
+      "updated": "19/12/2026",
+      "url": "./guida.html"
+    },
     {
       "id": "welcome-gmc",
       "categoria": "Onboarding & Base",

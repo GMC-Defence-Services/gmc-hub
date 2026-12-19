@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <title>GMC Hub — Tools Operativi per Supervisori</title>
+  <style>
+    :root {
+      --gmc-red: #ee001f;
+      --gmc-dark: #1e1e1e;
+      --gmc-surface: #262626;
+      --gmc-border: #383838;
+      --gmc-light: #f9f9f9;
+      --gmc-muted: #b3b3b3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--gmc-dark);
+      color: var(--gmc-light);
+      line-height: 1.5;
+      padding: 16px 14px 48px;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gmc-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+      border: 1px solid var(--gmc-border);
+      border-top: 4px solid var(--gmc-red);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gmc-red);
+      background: rgba(238, 0, 31, 0.12);
+      border: 1px solid rgba(238, 0, 31, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; color: var(--gmc-light); margin-bottom: 6px; }
+    .hero p { font-size: 13px; color: var(--gmc-muted); }
+
+    .section { display: flex; flex-direction: column; gap: 10px; }
+    .section-title {
+      font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--gmc-light); display: flex; align-items: center; gap: 8px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--gmc-border);
+    }
+    .section-num {
+      background: var(--gmc-red); color: #fff; font-size: 11px; font-weight: 800;
+      width: 22px; height: 22px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--gmc-surface);
+      border: 1px solid var(--gmc-border);
+      border-left: 4px solid var(--gmc-red);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--gmc-light); }
+    .card-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--gmc-muted); }
+    .card p, .card li { font-size: 13.5px; color: #e0e0e0; }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 5px; display: inline-block;
+    }
+    .badge-red { background: rgba(238, 0, 31, 0.16); color: #ff6b7d; border: 1px solid rgba(238, 0, 31, 0.45); }
+    .badge-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-yellow { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-gray { background: rgba(255, 255, 255, 0.08); color: var(--gmc-light); border: 1px solid rgba(255, 255, 255, 0.18); }
+
+    .alert-box {
+      background: rgba(238, 0, 31, 0.1);
+      border: 1px solid rgba(238, 0, 31, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--gmc-light);
+    }
+    .alert-box strong { color: #ff6b7d; }
+    .roadmap-card { border-left-color: #666; }
+
+    footer {
+      text-align: center; font-size: 11px; color: var(--gmc-muted);
+      padding-top: 8px; border-top: 1px solid var(--gmc-border);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="./index.html">← Torna a GMC Hub</a>
+
+    <header class="hero">
+      <div class="hero-tag">GMC Defence Services • Standard 2026</div>
+      <h1>GMC HUB - TOOLS OPERATIVI PER SUPERVISORI</h1>
+      <p>Guida rapida mobile-first all'ecosistema digitale di campo</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">1</span>Cos'è la GMC Web Suite</h2>
+      <div class="card">
+        <ul>
+          <li>Un unico ecosistema digitale <strong>mobile-first</strong> per centralizzare strumenti, onboarding, rubriche e briefing operativi di GMC Defence Services.</li>
+          <li>Accessibile direttamente da browser o installabile su smartphone come app (<strong>PWA</strong>) senza passare da store esterni.</li>
+          <li>Progettato secondo la logica <strong>Zero-Noise</strong>: interfacce rapide, leggibili in mobilità, zero file sparsi in chat e standard visivo unico GMC Defence 2026.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">2</span>Moduli Attivi & Funzionalità</h2>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">GMC Hub</div>
+            <div class="card-code">gmc-hub</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-red">RISERVATO</span>
+            <span class="badge badge-gray">LOGIN</span>
+          </div>
+        </div>
+        <ul>
+          <li>Cruscotto centrale riservato ai Supervisori.</li>
+          <li>Raccoglie link operativi, preferiti pinnabili e moduli ClickUp (HR, Ispezioni Siti, Academy).</li>
+          <li>Distinzione visiva immediata tra risorse <strong>PUBBLICO</strong> (condivisibili via WhatsApp, Copia Link o QR Code) e strumenti <strong>RISERVATO</strong>.</li>
+          <li>Box diretto Centrale Operativa / Head Quarter sempre a portata di mano.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Flash Briefing</div>
+            <div class="card-code">flash-briefing</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-green">PUBBLICO</span>
+            <span class="badge badge-gray">LIVE</span>
+          </div>
+        </div>
+        <ul>
+          <li>Generatore di briefing temporanei per eventi e servizi dinamici.</li>
+          <li>Creazione rapida dal pannello admin con data, ora, indicazioni ed equipaggiamento libero.</li>
+          <li>Condivisione istantanea tramite link diretto (senza PIN per l'operatore), messaggio <strong>WhatsApp</strong> precompilato e <strong>QR Code</strong> ad alto contrasto.</li>
+          <li><strong>Kill-switch in tempo reale:</strong> disattivazione o modifica istantanea del briefing.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Master Contact List</div>
+            <div class="card-code">gmc-contacts</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-red">RISERVATO</span>
+            <span class="badge badge-gray">LOGIN</span>
+          </div>
+        </div>
+        <ul>
+          <li>Rubrica centralizzata Partner e Fornitori con oltre 120 contatti operativi.</li>
+          <li>Tasti rapidi <strong>Chiama</strong>, <strong>WhatsApp</strong> ed <strong>Email</strong> sempre attivi.</li>
+          <li>Stati fornitore immediati:
+            <div class="badges" style="margin-top:4px;">
+              <span class="badge badge-green">APPROVATO</span>
+              <span class="badge badge-yellow">IN VALUTAZIONE</span>
+              <span class="badge badge-red">BLOCCATO</span>
+            </div>
+          </li>
+          <li>Categorizzazione <strong>multi-categoria</strong> (<em>ITA Security</em>, <em>Global Security</em>, <em>SGT</em>, <em>CPO/EPO</em>, <em>Forniture [TEC]</em>, <em>Investigation</em>, <em>Informazioni</em>).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Reschio — Controllo Targhe</div>
+            <div class="card-code">reschio-targhe</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-red">LOGIN</span>
+            <span class="badge badge-gray">OFFLINE</span>
+          </div>
+        </div>
+        <p>Strumento di verifica accessi veicoli cifrato (<strong>AES-256</strong>) e utilizzabile anche <strong>offline</strong> da postazione mobile.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Welcome Pack</div>
+            <div class="card-code">welcome-gmc • reschio • lincei</div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-green">PUBBLICO</span>
+          </div>
+        </div>
+        <p>Pagine di onboarding dedicate agli operatori (regole di sito, divise, mezzi, alloggio e contatti utili), pronte all'invio con un clic prima dell'entrata in servizio.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">3</span>Come si usa sul campo</h2>
+      <div class="alert-box">
+        <strong>Credenziali di accesso:</strong> l'accesso agli strumenti riservati è protetto da <strong>username e password</strong> che verranno forniti separatamente. Non cedere mai le credenziali agli operatori.
+      </div>
+      <div class="card">
+        <ul>
+          <li><strong>Partire sempre da GMC Hub:</strong> non salvare vecchi link in rubrica o nelle chat; l'Hub è sempre l'unica fonte aggiornata.</li>
+          <li><strong>Sicurezza e riservatezza:</strong> condividere all'esterno solo i link marcati <strong>PUBBLICO</strong> (Welcome Pack, Flash Briefing, moduli candidature).</li>
+          <li><strong>Aggiornamento rapido:</strong> segnalare in ufficio eventuali variazioni sui contatti o sui servizi per mantenere allineata la suite in tempo reale.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">4</span>Potenzialità future (Roadmap)</h2>
+
+      <article class="card roadmap-card">
+        <div class="card-title">Nuovi Welcome Pack modulari</div>
+        <p>Attivazione rapida dei pacchetti già predisposti per <strong>Eventi</strong> (<code>welcome-eventi</code>) e <strong>Boutique</strong> (<code>welcome-boutique</code>) per standardizzare ogni nuovo ingaggio.</p>
+      </article>
+
+      <article class="card roadmap-card">
+        <div class="card-title">Contact List Clienti</div>
+        <p>Rubrica dedicata ai clienti (sulla stessa struttura di <code>gmc-contacts</code>), con referenti di account, contatti di emergenza e tasti rapidi riservati ai Supervisori.</p>
+      </article>
+
+      <article class="card roadmap-card">
+        <div class="card-title">Archivio Documenti & PDF Operativi (Google Drive)</div>
+        <p>Sezione dedicata nell'Hub per download e condivisione rapida di procedure, moduli e PDF ufficiali collegati a <strong>Google Drive</strong> (link diretti in <code>services.json</code> o futura sincronizzazione automatica della cartella).</p>
+      </article>
+
+      <article class="card roadmap-card">
+        <div class="card-title">Micro-learning operativo</div>
+        <p>Integrazione nell'Hub di brevi moduli video (2-4 minuti), oltre a documenti e PDF formativi, per la formazione rapida pre-servizio degli operatori.</p>
+      </article>
+
+      <article class="card roadmap-card">
+        <div class="card-title">Espansione strumenti di campo & ClickUp</div>
+        <p>Estensione di controllo accessi/check-in e dashboard offline ad altri account strategici, con collegamenti più stretti tra segnalazioni dal campo e gestione interna di ufficio.</p>
+      </article>
+    </section>
+
+    <footer>
+      GMC Defence Services S.r.l. • Guida Operativa Supervisori • Dicembre 2026
+    </footer>
+  </main>
+</body>
+</html>
