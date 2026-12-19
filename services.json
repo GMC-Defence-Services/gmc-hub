@@ -84,7 +84,7 @@
       "id": "reschio-targhe",
       "categoria": "Strumenti di Campo",
       "tipo": "tool",
-      "badge": "ATTIVO",
+      "badge": "LOGIN",
       "titolo": "Reschio — Controllo Targhe",
       "descrizione": "Dashboard cifrata AES-256 per verifica accessi veicoli (921 targhe)",
       "meta": "RISERVATO",
