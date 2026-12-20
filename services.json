@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "19/12/2026",
+  "updatedAt": "20/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -148,6 +148,18 @@
       "meta": "RISERVATO",
       "updated": "18/12/2026",
       "url": "https://gmc-defence-services.github.io/gmc-contacts/"
+    },
+    {
+      "id": "reschio-hub",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "ATTIVO",
+      "highlight": true,
+      "titolo": "Reschio Hub",
+      "descrizione": "Portale operativo Gate House & Supervisor (Controllo Targhe + Codici Allarme)",
+      "meta": "RISERVATO",
+      "updated": "20/12/2026",
+      "url": "https://gmc-defence-services.github.io/reschio-hub/"
     }
   ]
 }
