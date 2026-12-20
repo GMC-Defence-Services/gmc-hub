@@ -108,12 +108,13 @@
       "id": "clickup-ispezioni",
       "categoria": "Moduli & Segnalazioni",
       "tipo": "tool",
-      "badge": "INTERNO",
+      "badge": "RISERVATO",
       "titolo": "Modulo Ispezioni Siti",
       "descrizione": "Form ClickUp per verbali e controlli ispettivi sui siti operativi",
       "meta": "RISERVATO",
       "updated": "18/12/2026",
-      "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4072/3XX79SK0LYP9I82LAV"
+      "url": "https://forms.clickup.com/90121831300/f/2kxuw0w4-4072/3XX79SK0LYP9I82LAV",
+      "highlight": true
     },
     {
       "id": "clickup-academy-info",
@@ -136,13 +137,14 @@
       "descrizione": "Rubrica rapida Partner & Fornitori (125 contatti) con Chiama, WhatsApp, Email",
       "meta": "RISERVATO",
       "updated": "18/12/2026",
-      "url": "https://gmc-defence-services.github.io/gmc-contacts/"
+      "url": "https://gmc-defence-services.github.io/gmc-contacts/",
+      "highlight": true
     },
     {
       "id": "reschio-hub",
       "categoria": "Strumenti di Campo",
       "tipo": "tool",
-      "badge": "ATTIVO",
+      "badge": "RISERVATO",
       "highlight": true,
       "titolo": "Reschio Hub",
       "descrizione": "Portale operativo Gate House & Supervisor (Controllo Targhe + Codici Allarme)",

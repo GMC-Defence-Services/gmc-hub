@@ -655,7 +655,7 @@
       const b = String(badge || "").toUpperCase();
       if (b === "ATTIVO") return "attivo";
       if (b === "AGGIORNATO") return "aggiornato";
-      if (b === "LOGIN" || b === "INTERNO") return "login";
+      if (b === "LOGIN" || b === "INTERNO" || b === "RISERVATO") return "login";
       if (b.includes("PREPARAZIONE")) return "soon";
       return "";
     }
