@@ -483,6 +483,32 @@
       transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
+
+    /* ===== RESPONSIVE DESKTOP (ALIGNED WITH RESCHIO-HUB) ===== */
+    @media (min-width: 768px) {
+      .header-inner,
+      .main,
+      .bottom-nav-inner {
+        max-width: 1080px;
+      }
+      .auth-card {
+        max-width: 560px;
+        padding: 32px 28px;
+      }
+      .auth-card h1 { font-size: 21px; }
+      .auth-card p { font-size: 14px; }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .card { padding: 18px; }
+      .card h3 { font-size: 17px; }
+      .card-desc { font-size: 14px; }
+      .card-meta { font-size: 12px; }
+      .btn-act { font-size: 13px; }
+      .section-title { font-size: 13px; }
+      .nav-btn { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
