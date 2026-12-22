@@ -35,6 +35,19 @@
       "whatsapp": "Ciao, ecco il Welcome Pack generale GMC Defence. Ti chiediamo di prenderne visione prima di iniziare il servizio:\nhttps://gmc-defence-services.github.io/welcome-gmc/"
     },
     {
+      "id": "dati-fatturazione-gmc",
+      "titolo": "Dati di Fatturazione GMC",
+      "descrizione": "Ragione sociale, P.IVA/C.F., Codice SDI KRRH6B9, REA, PEC e sede legale pronti all'invio.",
+      "categoria": "Onboarding & Base",
+      "tipo": "shareable",
+      "badge": "ATTIVO",
+      "highlight": false,
+      "meta": "PUBBLICO",
+      "updated": "22/12/2026",
+      "url": "https://www.gmcdefence.net",
+      "whatsapp": "DATI DI FATTURAZIONE — GMC DEFENCE SERVICES S.R.L.\n• Ragione Sociale: GMC DEFENCE SERVICES S.R.L.\n• Sede Legale: Via delle Vigne Nuove, 32 - 00139 Roma (RM)\n• P.IVA / C.F.: 13267341009\n• Codice Destinatario (SDI): KRRH6B9\n• REA: RM/1434219\n• PEC: gmcdefence@legalmail.it\n• Email: info@gmcdefence.net\n• Tel: +39 06.5506631"
+    },
+    {
       "id": "welcome-reschio",
       "categoria": "Siti Permanenti",
       "tipo": "shareable",
