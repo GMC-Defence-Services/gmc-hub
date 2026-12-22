@@ -388,6 +388,61 @@
       background: #1a1a1a; border: 1px solid #404040;
     }
     .hq-btn.wa { background: var(--gmc-wa); border-color: var(--gmc-wa); }
+
+    /* ===== ASSISTENZA TECNICA PIATTAFORMA (SCURO / PUBBLICO) ===== */
+    .support-card {
+      margin-top: 16px;
+      background: var(--gmc-dark-2);
+      color: var(--gmc-text-dark);
+      border: 1px solid var(--gmc-dark-3);
+      border-left: 4px solid var(--gmc-red);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-dark);
+    }
+    .support-card__title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .support-card__subtitle {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .support-card__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .support-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #1a1a1a;
+      border: 1px solid #404040;
+    }
+    .support-btn:active { transform: scale(0.98); }
+    .support-btn--wa {
+      background: var(--gmc-wa);
+      border-color: var(--gmc-wa);
+    }
+    .support-card__note {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--gmc-muted-dark);
+    }
+
     .footer-info {
       text-align: center;
       font-size: 11px;
@@ -508,6 +563,10 @@
       .btn-act { font-size: 13px; }
       .section-title { font-size: 13px; }
       .nav-btn { font-size: 12px; }
+      .support-card { padding: 20px 22px; }
+      .support-card__title { font-size: 16px; }
+      .support-card__subtitle { font-size: 13px; }
+      .support-card__actions { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -564,6 +623,32 @@
         <a id="hqPhoneLink" class="hq-btn" href="#">Chiama</a>
         <a id="hqWaLink" class="hq-btn wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
       </div>
+    </section>
+
+    <section class="support-card" aria-label="Assistenza Tecnica Piattaforma">
+      <h2 class="support-card__title">Assistenza Tecnica Piattaforma</h2>
+      <p class="support-card__subtitle">
+        Hai problemi con l'accesso, i PIN o il funzionamento delle app? Contatta il supporto diretto.
+      </p>
+      <div class="support-card__actions">
+        <a
+          class="support-btn support-btn--wa"
+          href="https://wa.me/393922095994?text=Ciao%2C%20ho%20bisogno%20di%20assistenza%20tecnica%20da%20gmc-hub.%0AApp%20interessata%3A%20%0AProblema%20riscontrato%3A%20%0ADispositivo%3A%20"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a
+          class="support-btn"
+          href="mailto:a.dorsi@gmcdefence.net?subject=%5BAssistenza%20Tecnica%5D%20gmc-hub&body=Hub%20%2F%20App%20interessata%3A%20gmc-hub%0AProblema%20riscontrato%3A%20%0ADispositivo%3A%20"
+        >
+          Email
+        </a>
+      </div>
+      <p class="support-card__note">
+        Solo per problemi tecnici delle piattaforme. Per urgenze di servizio contattare il Supervisore.
+      </p>
     </section>
 
     <div id="footerInfo" class="footer-info">GMC Hub v1.0</div>
@@ -673,10 +758,10 @@
 
     function esc(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function badgeClass(badge) {
