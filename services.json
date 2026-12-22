@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "20/12/2026",
+  "updatedAt": "22/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -151,6 +151,18 @@
       "meta": "RISERVATO",
       "updated": "20/12/2026",
       "url": "https://gmc-defence-services.github.io/reschio-hub/"
+    },
+    {
+      "id": "gmc-credenziali",
+      "titolo": "Credenziali Ufficio GMC",
+      "descrizione": "Accesso riservato supervisori a gestionali, email, PEC, portali e dispositivi HQ.",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "LOGIN",
+      "highlight": true,
+      "meta": "RISERVATO",
+      "updated": "22/12/2026",
+      "url": "https://gmc-defence-services.github.io/gmc-credenziali/"
     }
   ]
 }
