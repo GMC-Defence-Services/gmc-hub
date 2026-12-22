@@ -894,20 +894,14 @@
       if (activeTab === "preferiti" && filtered.length === 0) {
         servicesContainer.innerHTML = `<div class="empty-state">Nessuna card nei Preferiti.<br>Tocca la stellina ★ su qualsiasi card in <strong>Riservato</strong> o <strong>Pubblico</strong> per fissarla qui.</div>`;
       } else {
-        // Card attive raggruppate per categoria
-        categories.forEach(cat => {
-          const items = filtered.filter(s => s.categoria === cat && s.tipo !== "soon");
-          if (!items.length) return;
-          const t = document.createElement("div");
-          t.className = "section-title";
-          t.innerHTML = activeTab === "preferiti"
-            ? `<span class="dot"></span> ${esc(cat)}`
-            : esc(cat);
+        // Opzione A: griglia unica a 2 colonne per tutte le card attive
+        const activeFiltered = filtered.filter(s => s.tipo !== "soon");
+        if (activeFiltered.length > 0) {
           const g = document.createElement("div");
           g.className = "grid";
-          items.forEach(item => g.appendChild(buildCard(item)));
-          servicesContainer.append(t, g);
-        });
+          activeFiltered.forEach(item => g.appendChild(buildCard(item)));
+          servicesContainer.appendChild(g);
+        }
 
         // Card "In preparazione" in fondo alla tab Riservato
         if (activeTab === "riservato") {
