@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "22/12/2026",
+  "updatedAt": "23/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -164,6 +164,18 @@
       "meta": "RISERVATO",
       "updated": "20/12/2026",
       "url": "https://gmc-defence-services.github.io/reschio-hub/"
+    },
+    {
+      "id": "r1-hub",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "LOGIN",
+      "highlight": true,
+      "titolo": "ROMEO 1 — HUB (R1-HUB)",
+      "descrizione": "Portale operativo riservato Romeo 1 (Contacts, Credenziali, Call Signs, ICE-R1)",
+      "meta": "RISERVATO",
+      "updated": "23/12/2026",
+      "url": "https://gmc-defence-services.github.io/r1-hub/"
     },
     {
       "id": "gmc-credenziali",
