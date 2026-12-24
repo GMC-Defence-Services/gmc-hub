@@ -1,0 +1,78 @@
+{
+  "folderUrl": "https://drive.google.com/drive/folders/1cthOaVsBYYq9k7-4YDzbLkxepx-aHTyO?usp=sharing",
+  "updatedAt": "2026-12-24",
+  "files": [
+    {
+      "id": "corp-tscm-it",
+      "category": "Documenti Aziendali / BrandBook",
+      "title": "GMC TSCM — Presentazione Servizi (IT)",
+      "type": "PDF",
+      "updated": "2026-12-21",
+      "driveId": "1aJZivlNSTUuXh33VPv7wArYMAdP7x6nR",
+      "note": "Bonifiche ambientali e contromisure tecniche"
+    },
+    {
+      "id": "corp-tscm-en",
+      "category": "Documenti Aziendali / BrandBook",
+      "title": "GMC TSCM — Service Focus (EN)",
+      "type": "PDF",
+      "updated": "2026-12-21",
+      "driveId": "1IK_H32N8sbByFA6GaYSYo0OL3UWdO2xA",
+      "note": "Technical Surveillance Countermeasures"
+    },
+    {
+      "id": "corp-profile-it",
+      "category": "Documenti Aziendali / BrandBook",
+      "title": "GMC Defence — Company Profile (IT)",
+      "type": "PDF",
+      "updated": "2026-09-11",
+      "driveId": "1AE9CaaNmAxy8t3ff-CadsnKWt8RfMItO",
+      "note": "Versione web ufficiale in italiano"
+    },
+    {
+      "id": "corp-profile-en",
+      "category": "Documenti Aziendali / BrandBook",
+      "title": "GMC Defence — Company Profile (EN)",
+      "type": "PDF",
+      "updated": "2026-09-11",
+      "driveId": "1eGaOkGn001YkCMao5q-TQaoJns7oL1am",
+      "note": "Official English web version"
+    },
+    {
+      "id": "op-reschio-vademecum",
+      "category": "Operativi & Siti",
+      "title": "Vademecum Operatori Reschio",
+      "type": "PDF",
+      "updated": "2026-09-18",
+      "driveId": "1Ui4g7RUknVDEBRn6IS36dtAVaJDEEPHX",
+      "note": "Linee guida inserimento e standard di servizio"
+    },
+    {
+      "id": "op-reschio-divisa",
+      "category": "Operativi & Siti",
+      "title": "Abbigliamento Operatori Reschio",
+      "type": "PDF",
+      "updated": "2026-09-19",
+      "driveId": "1bSd9Wpkq4BLrsymzCj84onmCtmd2-qJc",
+      "note": "Standard divisa Gate House, Patrol, Hotel e tesserino"
+    },
+    {
+      "id": "op-reschio-guida",
+      "category": "Operativi & Siti",
+      "title": "Nozioni di Guida in Ambiente Rurale",
+      "type": "PDF",
+      "updated": "2026-09-18",
+      "driveId": "1rSCkNeD5WqJtSQVqaZGUOymwXbOj6ttK",
+      "note": "Check-up mezzo, dotazioni ed ergonomia di guida"
+    },
+    {
+      "id": "hr-nda-reschio",
+      "category": "Modulistica HR",
+      "title": "NDA Reschio — Accordo di Riservatezza",
+      "type": "PDF",
+      "updated": "2026-03-07",
+      "driveId": "1a94qb4h-K-hKx6aV8S0THLH2ylcemEaA",
+      "note": "Obbligatorio prima dell'inizio del primo turno"
+    }
+  ]
+}

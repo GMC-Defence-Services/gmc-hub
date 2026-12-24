@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Rapidi & Moduli Drive — GMC Hub</title>
+  <meta name="theme-color" content="#1e1e1e" />
+  <style>
+    :root {
+      --bg: #141414;
+      --header-bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #1b1b1b;
+      --border: #383838;
+      --text: #f9f9f9;
+      --muted: #a3a3a3;
+      --accent: #ee001f;
+      --accent-hover: #c9001a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header {
+      height: 64px;
+      background: var(--header-bg);
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-logo { height: 28px; display: block; }
+    .gmc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .gmc-back-btn:hover { border-color: var(--accent); background: #2f2f2f; }
+
+    main {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: var(--muted); }
+    .btn-drive {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-drive:hover { background: var(--accent-hover); }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .item-info { min-width: 220px; flex: 1; }
+    .item-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #333;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .tag-pdf { background: #7f1d1d; color: #fecaca; }
+    .tag-docx { background: #1e3a5f; color: #bfdbfe; }
+    .tag-xlsx { background: #14532d; color: #bbf7d0; }
+
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .act-btn {
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      background: #1b1b1b;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .act-btn:hover { background: #2f2f2f; border-color: #555; }
+    .act-btn.primary { border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141414;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 20px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html"><img src="./assets/gmc_standard_dark.png" alt="GMC Defence" class="header-logo"></a>
+      <a href="./index.html" class="gmc-back-btn">← GMC Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>File Rapidi & Moduli Drive</h1>
+        <p>Archivio curato GMC Defence • Account dedicato: <strong>operativogmc@gmail.com</strong></p>
+      </div>
+      <a id="btnFolder" class="btn-drive" href="#" target="_blank" rel="noopener noreferrer">Apri Cartella su Drive ↗</a>
+    </section>
+
+    <input id="search" class="search-box" type="search" placeholder="Cerca modulo, categoria o formato (PDF, DOCX, XLSX)..." />
+
+    <div id="pills" class="pills">
+      <button class="pill active" data-cat="TUTTI">Tutti</button>
+      <button class="pill" data-cat="Modulistica HR">Modulistica HR</button>
+      <button class="pill" data-cat="Operativi & Siti">Operativi & Siti</button>
+      <button class="pill" data-cat="Moduli Clienti/Eventi">Moduli Clienti/Eventi</button>
+      <button class="pill" data-cat="Documenti Aziendali / BrandBook">BrandBook / Aziendali</button>
+    </div>
+
+    <div id="list" class="list"></div>
+  </main>
+
+  <footer>GMC Defence Services S.r.l. • Accesso gestito tramite permessi nativi Google Drive</footer>
+  <div id="toast" class="toast">Link copiato negli appunti</div>
+
+  <script>
+    let allFiles = [];
+    let activeCat = "TUTTI";
+
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("search");
+    const toastEl = document.getElementById("toast");
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = String(s == null ? "" : s);
+      return d.innerHTML;
+    }
+
+    function tagClass(type) {
+      const t = (type || "").toUpperCase();
+      if (t === "PDF") return "tag-pdf";
+      if (t === "DOCX" || t === "DOC") return "tag-docx";
+      if (t === "XLSX" || t === "XLS") return "tag-xlsx";
+      return "";
+    }
+
+    function viewUrl(id) {
+      return `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+    }
+
+    function downloadUrl(id) {
+      return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function copyLink(url) {
+      navigator.clipboard.writeText(url).then(() => showToast("Link copiato per WhatsApp / Email"));
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = allFiles.filter(f => {
+        if (activeCat !== "TUTTI" && f.category !== activeCat) return false;
+        if (!q) return true;
+        return (f.title + " " + f.category + " " + f.type + " " + (f.note || "")).toLowerCase().includes(q);
+      });
+
+      listEl.innerHTML = filtered.map(f => {
+        const vUrl = viewUrl(f.driveId);
+        const dUrl = downloadUrl(f.driveId);
+        return `
+          <article class="item">
+            <div class="item-info">
+              <div class="item-title">
+                <span>${esc(f.title)}</span>
+                <span class="tag ${tagClass(f.type)}">${esc(f.type)}</span>
+              </div>
+              <div class="item-meta">${esc(f.category)} • Agg. ${esc(f.updated)}${f.note ? " • " + esc(f.note) : ""}</div>
+            </div>
+            <div class="actions">
+              <a class="act-btn primary" href="${esc(vUrl)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
+              <a class="act-btn" href="${esc(dUrl)}" target="_blank" rel="noopener noreferrer">Scarica</a>
+              <button class="act-btn" type="button" onclick="copyLink('${esc(vUrl)}')">Copia Link</button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">Nessun file trovato.</p>`;
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+    searchEl.addEventListener("input", render);
+
+    fetch("./files.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        if (data.folderUrl) document.getElementById("btnFolder").href = data.folderUrl;
+        allFiles = Array.isArray(data.files) ? data.files : [];
+        render();
+      })
+      .catch(() => {
+        listEl.innerHTML = `<p style="color:#fca5a5;font-size:13px;">Errore nel caricamento di files.json.</p>`;
+      });
+  </script>
+</body>
+</html>
