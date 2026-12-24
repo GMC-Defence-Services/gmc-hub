@@ -889,13 +889,9 @@
         const btnOpen = document.createElement("a");
         btnOpen.className = "btn-act open";
         btnOpen.href = item.url;
-        const _url1 = item.url || "";
-        const _isExternal1 = /^https?:\/\//i.test(_url1) && !_url1.startsWith("https://gmc-defence-services.github.io/");
-        const _isSubHub1 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(_url1) || ["reschio-hub", "r1-hub"].includes(item.id);
-        if (_isExternal1 || _isSubHub1) {
-          btnOpen.target = "_blank";
-          btnOpen.rel = "noopener noreferrer";
-        }
+        // Le card shareable/pubbliche non hanno tasto ritorno: si aprono sempre in nuova scheda
+        btnOpen.target = "_blank";
+        btnOpen.rel = "noopener noreferrer";
         btnOpen.textContent = "Apri";
 
         actions.append(btnWa, btnCopyMsg, btnCopyLink, btnShare, btnQr, btnOpen);
