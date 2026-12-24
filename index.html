@@ -889,8 +889,10 @@
         const btnOpen = document.createElement("a");
         btnOpen.className = "btn-act open";
         btnOpen.href = item.url;
-        const _isSubHub1 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(item.url || "") || ["reschio-hub", "r1-hub"].includes(item.id);
-        if (_isSubHub1) {
+        const _url1 = item.url || "";
+        const _isExternal1 = /^https?:\/\//i.test(_url1) && !_url1.startsWith("https://gmc-defence-services.github.io/");
+        const _isSubHub1 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(_url1) || ["reschio-hub", "r1-hub"].includes(item.id);
+        if (_isExternal1 || _isSubHub1) {
           btnOpen.target = "_blank";
           btnOpen.rel = "noopener noreferrer";
         }
@@ -902,8 +904,10 @@
         const btnOpen = document.createElement("a");
         btnOpen.className = "btn-act tool";
         btnOpen.href = item.url;
-        const _isSubHub2 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(item.url || "") || ["reschio-hub", "r1-hub"].includes(item.id);
-        if (_isSubHub2) {
+        const _url2 = item.url || "";
+        const _isExternal2 = /^https?:\/\//i.test(_url2) && !_url2.startsWith("https://gmc-defence-services.github.io/");
+        const _isSubHub2 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(_url2) || ["reschio-hub", "r1-hub"].includes(item.id);
+        if (_isExternal2 || _isSubHub2) {
           btnOpen.target = "_blank";
           btnOpen.rel = "noopener noreferrer";
         }
