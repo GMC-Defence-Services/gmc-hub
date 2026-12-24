@@ -213,11 +213,9 @@
     let activeTab = "targhe";
 
     function esc(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
     }
 
     function getDaysAgo(iso) {
