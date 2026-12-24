@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/Progetti/gmc-hub/audit.html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -42,70 +43,29 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .brand img {
-      height: 30px;
-      width: auto;
-      display: block;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { height: 30px; width: auto; display: block; }
     .brand-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .gmc-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; background: var(--surface); color: var(--text);
+      text-decoration: none; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap;
     }
     .gmc-back-btn:hover { background: var(--surface-2); }
 
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-    }
-    .page-head {
-      margin-bottom: 18px;
-    }
-    .page-head h1 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .page-head p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+    .page-head { margin-bottom: 18px; }
+    .page-head h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .page-head p { font-size: 13px; color: var(--muted); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--red); border-radius: 10px; padding: 12px;
     }
     .stat-card.green { border-left-color: var(--green); }
     .stat-card.amber { border-left-color: var(--amber); }
@@ -114,127 +74,70 @@
     .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
 
     .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin: 22px 0 10px;
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--muted); margin: 22px 0 10px;
     }
 
-    .apps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .apps-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--red); border-radius: 10px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
     }
     .app-card.st-green { border-left-color: var(--green); }
     .app-card.st-amber { border-left-color: var(--amber); }
     .app-card.st-red { border-left-color: var(--danger); }
-    .app-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .app-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .app-name { font-size: 15px; font-weight: 700; }
     .app-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge {
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      white-space: nowrap;
+      padding: 4px 8px; border-radius: 6px; font-size: 11px;
+      font-weight: 700; text-transform: uppercase; white-space: nowrap;
     }
     .badge.green { background: rgba(22,163,74,0.18); color: #4ade80; border: 1px solid rgba(22,163,74,0.4); }
     .badge.amber { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
     .badge.red { background: rgba(220,38,38,0.18); color: #f87171; border: 1px solid rgba(220,38,38,0.4); }
 
     .app-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
     }
     .btn-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      background: var(--surface-2);
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; background: var(--surface-2); color: var(--text);
+      text-decoration: none; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn-link:hover { border-color: var(--red); }
 
     .log-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
-      border-radius: 10px;
-      padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--red); border-radius: 10px; padding: 14px 16px;
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+    .log-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; margin-bottom: 12px;
     }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 7px 14px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 7px 14px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 13px;
+      font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .log-list { display: flex; flex-direction: column; gap: 8px; }
     .log-row {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap;
     }
+    .log-main { display: flex; flex-direction: column; gap: 3px; }
+    .log-query { font-size: 13px; font-weight: 700; color: var(--text); }
+    .log-sub { font-size: 11px; color: var(--muted); }
     .log-empty {
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
+      padding: 18px; text-align: center; color: var(--muted); font-size: 13px;
+      background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
     }
 
     @media (min-width: 768px) {
@@ -290,19 +193,26 @@
 
     <div class="section-title">2. Ultimi 10 Eventi Audit Log (Feed Live)</div>
     <section class="log-panel">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="targhe">Targhe (Audit_Log_Reschio)</button>
-        <button class="tab-btn" data-tab="allarmi">Allarmi (Audit_Log_Allarmi_Reschio)</button>
+      <div class="log-toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="targhe">Targhe (Audit_Log_Reschio)</button>
+          <button class="tab-btn" data-tab="allarmi">Allarmi (Audit_Log_Allarmi_Reschio)</button>
+        </div>
+        <button class="btn-link" id="refresh-log-btn">↻ Aggiorna</button>
       </div>
       <div id="log-container" class="log-list">
-        <div class="log-empty">
-          Feed pronto per il collegamento live (Step 2: endpoint JSON / Firestore).
-        </div>
+        <div class="log-empty">Caricamento ultimi 10 eventi...</div>
       </div>
     </section>
   </main>
 
   <script>
+    const TARGHE_LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbxDK1zY32QnoFLYY_WAIsjHMV40Y1wbBNuDPIWMxZC5xYPzazg-FS4T7KWRRo3pTV8R/exec";
+    const TARGHE_LOG_TOKEN = "GMC_RESCHIO_AUDIT_2026";
+    const ALLARMI_LOG_ENDPOINT = ""; // Da inserire se aggiungi doGet() anche su Audit_Log_Allarmi_Reschio
+
+    let activeTab = "targhe";
+
     function esc(str) {
       return String(str ?? "")
         .replace(/&/g, "&")
@@ -319,7 +229,7 @@
 
     function formatDate(iso) {
       const d = new Date(iso);
-      if (isNaN(d.getTime())) return "N/D";
+      if (isNaN(d.getTime())) return String(iso || "N/D");
       return d.toLocaleString("it-IT", {
         day: "2-digit", month: "2-digit", year: "numeric",
         hour: "2-digit", minute: "2-digit"
@@ -367,19 +277,76 @@
       }
     }
 
+    function pickField(item, keys) {
+      for (const k of keys) {
+        if (item[k] !== undefined && item[k] !== null && String(item[k]).trim() !== "") {
+          return String(item[k]);
+        }
+      }
+      return "";
+    }
+
+    async function loadLogs(tab) {
+      const box = document.getElementById("log-container");
+      if (tab === "allarmi" && !ALLARMI_LOG_ENDPOINT) {
+        box.innerHTML = `<div class="log-empty">Endpoint <strong>Audit_Log_Allarmi_Reschio</strong> non ancora configurato.</div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="log-empty">Caricamento ultimi 10 eventi...</div>`;
+      try {
+        const base = tab === "targhe" ? TARGHE_LOG_ENDPOINT : ALLARMI_LOG_ENDPOINT;
+        const url = `${base}?token=${encodeURIComponent(TARGHE_LOG_TOKEN)}&limit=10&ts=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Accesso negato");
+
+        const items = data.items || [];
+        if (!items.length) {
+          box.innerHTML = `<div class="log-empty">Nessun evento registrato nel foglio.</div>`;
+          return;
+        }
+
+        box.innerHTML = items.map(item => {
+          const vals = Object.values(item);
+          const ts = pickField(item, ["Timestamp", "ts", "Data"]) || vals[0] || "";
+          const op = pickField(item, ["Operatore", "Operatore / Cognome", "operatore"]) || vals[1] || "—";
+          const q = pickField(item, ["Query", "Targa", "query", "Struttura ID"]) || vals[2] || "—";
+          const es = pickField(item, ["Esito", "esito", "Azione"]) || vals[3] || "";
+          const esLow = es.toLowerCase();
+          let bCls = "amber";
+          if (esLow.includes("autorizz") || esLow.includes("attivo") || esLow.includes("ok")) bCls = "green";
+          else if (esLow.includes("negat") || esLow.includes("revoc") || esLow.includes("non cens")) bCls = "red";
+
+          return `
+            <div class="log-row">
+              <div class="log-main">
+                <div class="log-query">${esc(q)} · <span style="color:#a3a3a3;font-weight:500;">${esc(op)}</span></div>
+                <div class="log-sub">${esc(formatDate(ts))}</div>
+              </div>
+              ${es ? `<span class="badge ${bCls}">${esc(es)}</span>` : ""}
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        box.innerHTML = `<div class="log-empty">Errore caricamento log: ${esc(err.message)}</div>`;
+      }
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const t = btn.dataset.tab;
-        const box = document.getElementById("log-container");
-        box.innerHTML = t === "targhe"
-          ? `<div class="log-empty">Feed <strong>Audit_Log_Reschio</strong> pronto (da collegare nello Step 2).</div>`
-          : `<div class="log-empty">Feed <strong>Audit_Log_Allarmi_Reschio</strong> pronto (da collegare nello Step 2).</div>`;
+        activeTab = btn.dataset.tab;
+        loadLogs(activeTab);
       });
     });
 
+    document.getElementById("refresh-log-btn").addEventListener("click", () => loadLogs(activeTab));
+
     loadAuditStatus();
+    loadLogs(activeTab);
   </script>
 </body>
 </html>
+EOF
