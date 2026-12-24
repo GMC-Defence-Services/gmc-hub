@@ -200,6 +200,18 @@
       "meta": "RISERVATO",
       "updated": "24/12/2026",
       "url": "./file-rapidi.html"
+    },
+    {
+      "id": "controllo-audit",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "AUDIT",
+      "highlight": true,
+      "titolo": "Controllo & Audit",
+      "descrizione": "Semaforo freschezza suite e feed ultimi 10 log (Targhe / Allarmi).",
+      "meta": "RISERVATO",
+      "updated": "24/12/2026",
+      "url": "./audit.html"
     }
   ]
 }

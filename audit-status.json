@@ -1,0 +1,50 @@
+[
+  {
+    "id": "reschio-targhe",
+    "name": "Reschio — Controllo Targhe",
+    "url": "https://gmc-defence-services.github.io/reschio-targhe/",
+    "lastUpdated": "2026-12-24T17:40:00+01:00",
+    "note": "924 record (559 Attivi, 31 Sospesi, 334 Revocati, 27 P-3)",
+    "logName": "Audit_Log_Reschio"
+  },
+  {
+    "id": "reschio-credenziali",
+    "name": "Reschio — Credenziali Gate House",
+    "url": "https://gmc-defence-services.github.io/reschio-credenziali/",
+    "lastUpdated": "2026-12-20T12:00:00+01:00",
+    "note": "17 servizi (PC Gate House / Laptop GMC)",
+    "logName": ""
+  },
+  {
+    "id": "reschio-allarmi",
+    "name": "Reschio — Codici Allarme",
+    "url": "https://gmc-defence-services.github.io/reschio-allarmi/",
+    "lastUpdated": "2026-12-20T12:00:00+01:00",
+    "note": "Doppio Cancello + Firestore",
+    "logName": "Audit_Log_Allarmi_Reschio"
+  },
+  {
+    "id": "gmc-credenziali",
+    "name": "GMC — Credenziali Ufficio",
+    "url": "https://gmc-defence-services.github.io/gmc-credenziali/",
+    "lastUpdated": "2026-12-22T15:00:00+01:00",
+    "note": "49 credenziali HQ in 7 categorie",
+    "logName": ""
+  },
+  {
+    "id": "flash-briefing",
+    "name": "GMC — Flash Briefing",
+    "url": "https://gmc-defence-services.github.io/flash-briefing/admin.html",
+    "lastUpdated": "2026-12-19T12:00:00+01:00",
+    "note": "Briefing operativi + Kill-switch",
+    "logName": ""
+  },
+  {
+    "id": "r1-hub",
+    "name": "Romeo 1 — HUB (R1-HUB)",
+    "url": "https://gmc-defence-services.github.io/r1-hub/",
+    "lastUpdated": "2026-12-23T18:00:00+01:00",
+    "note": "58 contatti, 12 servizi, 9 call signs, 12 ICE",
+    "logName": ""
+  }
+]

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controllo & Audit — GMC Hub</title>
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-2: #2f2f2f;
+      --border: #3a3a3a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --red: #ee001f;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      background: #171717;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gmc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .gmc-back-btn:hover { background: var(--surface-2); }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .page-head {
+      margin-bottom: 18px;
+    }
+    .page-head h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .page-head p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-card.green { border-left-color: var(--green); }
+    .stat-card.amber { border-left-color: var(--amber); }
+    .stat-card.red { border-left-color: var(--danger); }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .app-card.st-green { border-left-color: var(--green); }
+    .app-card.st-amber { border-left-color: var(--amber); }
+    .app-card.st-red { border-left-color: var(--danger); }
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .app-name { font-size: 15px; font-weight: 700; }
+    .app-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge.green { background: rgba(22,163,74,0.18); color: #4ade80; border: 1px solid rgba(22,163,74,0.4); }
+    .badge.amber { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .badge.red { background: rgba(220,38,38,0.18); color: #f87171; border: 1px solid rgba(220,38,38,0.4); }
+
+    .app-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-link:hover { border-color: var(--red); }
+
+    .log-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .log-empty {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-head h1 { font-size: 22px; }
+      .app-name { font-size: 16px; }
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" />
+        <span class="brand-title">CONTROLLO & AUDIT</span>
+      </div>
+      <a class="gmc-back-btn" href="./index.html">← GMC Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Stato Freschezza & Log Operativi</h1>
+      <p>Soglie semaforo: Verde ≤ 15 gg · Ambra 16–30 gg · Rosso > 30 gg</p>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">App Monitorate</div>
+        <div class="stat-val" id="stat-total">-</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Aggiornate</div>
+        <div class="stat-val" id="stat-green">-</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">In Scadenza</div>
+        <div class="stat-val" id="stat-amber">-</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Da Rivedere</div>
+        <div class="stat-val" id="stat-red">-</div>
+      </div>
+    </section>
+
+    <div class="section-title">1. Salute App Suite</div>
+    <section class="apps-grid" id="apps-grid">
+      <div class="log-empty">Caricamento stato app...</div>
+    </section>
+
+    <div class="section-title">2. Ultimi 10 Eventi Audit Log (Feed Live)</div>
+    <section class="log-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="targhe">Targhe (Audit_Log_Reschio)</button>
+        <button class="tab-btn" data-tab="allarmi">Allarmi (Audit_Log_Allarmi_Reschio)</button>
+      </div>
+      <div id="log-container" class="log-list">
+        <div class="log-empty">
+          Feed pronto per il collegamento live (Step 2: endpoint JSON / Firestore).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function getDaysAgo(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return 999;
+      return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "N/D";
+      return d.toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    async function loadAuditStatus() {
+      const grid = document.getElementById("apps-grid");
+      try {
+        const res = await fetch("./audit-status.json?ts=" + Date.now());
+        if (!res.ok) throw new Error("Impossibile leggere audit-status.json");
+        const apps = await res.json();
+
+        let g = 0, a = 0, r = 0;
+        grid.innerHTML = apps.map(app => {
+          const days = getDaysAgo(app.lastUpdated);
+          let cls = "green", label = "OK (" + days + " gg)";
+          if (days > 30) { cls = "red"; label = "SCADUTA (" + days + " gg)"; r++; }
+          else if (days > 15) { cls = "amber"; label = "ATTENZIONE (" + days + " gg)"; a++; }
+          else { g++; }
+
+          return `
+            <article class="app-card st-${cls}">
+              <div class="app-top">
+                <div>
+                  <div class="app-name">${esc(app.name)}</div>
+                  <div class="app-note">${esc(app.note || "")}</div>
+                </div>
+                <span class="badge ${cls}">${esc(label)}</span>
+              </div>
+              <div class="app-meta">
+                <span>Ultimo agg.: <strong>${esc(formatDate(app.lastUpdated))}</strong></span>
+                <a class="btn-link" href="${esc(app.url)}" target="_blank" rel="noopener noreferrer">Apri App ↗</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.getElementById("stat-total").textContent = apps.length;
+        document.getElementById("stat-green").textContent = g;
+        document.getElementById("stat-amber").textContent = a;
+        document.getElementById("stat-red").textContent = r;
+      } catch (err) {
+        grid.innerHTML = `<div class="log-empty">Errore caricamento: ${esc(err.message)}</div>`;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        const box = document.getElementById("log-container");
+        box.innerHTML = t === "targhe"
+          ? `<div class="log-empty">Feed <strong>Audit_Log_Reschio</strong> pronto (da collegare nello Step 2).</div>`
+          : `<div class="log-empty">Feed <strong>Audit_Log_Allarmi_Reschio</strong> pronto (da collegare nello Step 2).</div>`;
+      });
+    });
+
+    loadAuditStatus();
+  </script>
+</body>
+</html>
