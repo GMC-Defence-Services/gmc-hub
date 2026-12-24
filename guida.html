@@ -128,12 +128,60 @@
       .card-title { font-size: 16px; }
       .card p, .card li { font-size: 14.5px; }
     }
+  
+/* === GMC UNIFIED HEADER BACK BUTTON === */
+.gmc-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  color: #f9f9f9 !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+.gmc-back-btn:hover {
+  border-color: #ee001f;
+  background: #2f2f2f;
+}
+.gmc-topbar-unified {
+  height: 64px;
+  background: #1e1e1e;
+  border-bottom: 2px solid #ee001f;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+.gmc-topbar-unified-inner {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gmc-topbar-unified img {
+  height: 28px;
+  display: block;
+}
+
   </style>
 </head>
 <body>
+  <header class="gmc-topbar-unified">
+    <div class="gmc-topbar-unified-inner">
+      <a href="./index.html"><img src="./assets/gmc_standard_dark.png" alt="GMC Defence"></a>
+      <a href="./index.html" class="gmc-back-btn">← GMC Hub</a>
+    </div>
+  </header>
+  
   <main class="container">
-    <a class="back-link" href="./index.html">← Torna a GMC Hub</a>
-
     <header class="hero">
       <div class="hero-tag">GMC Defence Services • Standard 2026</div>
       <h1>GMC HUB - TOOLS OPERATIVI PER SUPERVISORI</h1>

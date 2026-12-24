@@ -889,8 +889,11 @@
         const btnOpen = document.createElement("a");
         btnOpen.className = "btn-act open";
         btnOpen.href = item.url;
-        btnOpen.target = "_blank";
-        btnOpen.rel = "noopener";
+        const _isSubHub1 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(item.url || "") || ["reschio-hub", "r1-hub"].includes(item.id);
+        if (_isSubHub1) {
+          btnOpen.target = "_blank";
+          btnOpen.rel = "noopener noreferrer";
+        }
         btnOpen.textContent = "Apri";
 
         actions.append(btnWa, btnCopyMsg, btnCopyLink, btnShare, btnQr, btnOpen);
@@ -899,8 +902,11 @@
         const btnOpen = document.createElement("a");
         btnOpen.className = "btn-act tool";
         btnOpen.href = item.url;
-        btnOpen.target = "_blank";
-        btnOpen.rel = "noopener";
+        const _isSubHub2 = /\/(reschio-hub|r1-hub)(\/|$|\?)/i.test(item.url || "") || ["reschio-hub", "r1-hub"].includes(item.id);
+        if (_isSubHub2) {
+          btnOpen.target = "_blank";
+          btnOpen.rel = "noopener noreferrer";
+        }
         btnOpen.textContent = "Apri Strumento";
         actions.appendChild(btnOpen);
       } else {
