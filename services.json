@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "23/12/2026",
+  "updatedAt": "24/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -188,6 +188,18 @@
       "meta": "RISERVATO",
       "updated": "22/12/2026",
       "url": "https://gmc-defence-services.github.io/gmc-credenziali/"
+    },
+    {
+      "id": "file-rapidi",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "RISERVATO",
+      "highlight": true,
+      "titolo": "File Rapidi & Moduli Drive",
+      "descrizione": "Archivio curato GMC (TSCM, Company Profile, Vademecum, Divisa, NDA) da Drive operativogmc.",
+      "meta": "RISERVATO",
+      "updated": "24/12/2026",
+      "url": "./file-rapidi.html"
     }
   ]
 }
