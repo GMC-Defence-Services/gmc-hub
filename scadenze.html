@@ -513,14 +513,33 @@
 
     function render() {
       const q = state.query.toLowerCase();
-      const filtered = allItems.filter(function (item) {
-        if (state.status !== 'ALL' && !(state.status === 'expired' && item.status === 'missing') && item.status !== state.status) return false;
+      // 1. Filtra per tipo, servizio e ricerca (base per i KPI dinamici)
+      const baseFiltered = allItems.filter(function (item) {
         if (state.type !== 'ALL' && item.key !== state.type) return false;
         if (state.service !== 'ALL' && item.servizio !== state.service) return false;
         if (q) {
           const hay = (item.nomeCompleto + ' ' + item.servizio + ' ' + item.label + ' ' + item.raw).toLowerCase();
           if (!hay.includes(q)) return false;
         }
+        return true;
+      });
+
+      // 2. Aggiorna i 4 KPI in base al filtro attivo
+      const dynSummary = { expired: 0, urgent30: 0, warning60: 0, ok: 0 };
+      baseFiltered.forEach(function (it) {
+        if (it.status === 'expired' || it.status === 'missing') dynSummary.expired++;
+        else if (it.status === 'urgent30') dynSummary.urgent30++;
+        else if (it.status === 'warning60') dynSummary.warning60++;
+        else if (it.status === 'ok') dynSummary.ok++;
+      });
+      document.getElementById('kpiExpired').textContent = dynSummary.expired;
+      document.getElementById('kpiUrgent').textContent = dynSummary.urgent30;
+      document.getElementById('kpiWarning').textContent = dynSummary.warning60;
+      document.getElementById('kpiOk').textContent = dynSummary.ok;
+
+      // 3. Applica anche il filtro stato KPI per le card
+      const filtered = baseFiltered.filter(function (item) {
+        if (state.status !== 'ALL' && !(state.status === 'expired' && item.status === 'missing') && item.status !== state.status) return false;
         return true;
       });
 
