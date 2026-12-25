@@ -272,7 +272,7 @@
       flex-direction: column;
       gap: 8px;
     }
-    .card.s-expired { border-left-color: var(--red); }
+    .card.s-expired, .card.s-missing { border-left-color: var(--red); }
     .card.s-urgent30 { border-left-color: var(--orange); }
     .card.s-warning60 { border-left-color: var(--amber); }
     .card.s-ok { border-left-color: var(--green); }
@@ -304,7 +304,7 @@
       white-space: nowrap;
       text-transform: uppercase;
     }
-    .b-expired { background: var(--red-bg); color: var(--red); }
+    .b-expired, .b-missing { background: var(--red-bg); color: var(--red); }
     .b-urgent30 { background: var(--orange-bg); color: var(--orange); }
     .b-warning60 { background: var(--amber-bg); color: var(--amber); }
     .b-ok { background: var(--green-bg); color: var(--green); }
@@ -420,8 +420,9 @@
       query: ''
     };
 
-    const STATUS_ORDER = { expired: 0, urgent30: 1, warning60: 2, ok: 3 };
+    const STATUS_ORDER = { missing: 0, expired: 1, urgent30: 2, warning60: 3, ok: 4 };
     const STATUS_LABEL = {
+      missing: 'NON CERTIFICATO',
       expired: 'SCADUTO',
       urgent30: 'URGENTE',
       warning60: 'IN SCADENZA',
@@ -460,8 +461,12 @@
         if (serv) services.add(serv);
 
         (op.expiries || []).forEach(function (ex) {
-          // Ignora valori informativi non numerici/non datati (es. "///" o "INDETERMINATO")
-          if (!ex.date || !STATUS_LABEL[ex.status]) return;
+          const isCertType = ex.key === 'blsd' || ex.key === 'antincendio';
+          const rawUpper = String(ex.raw || '').trim().toUpperCase();
+          const isMissingCert = isCertType && !ex.date && rawUpper === 'NON CERTIFICATO';
+
+          if (!isMissingCert && (!ex.date || !STATUS_LABEL[ex.status])) return;
+
           list.push({
             nomeCompleto: ((op.cognome || '') + ' ' + (op.nome || '')).trim(),
             servizio: serv || 'N/D',
@@ -469,9 +474,9 @@
             key: ex.key,
             label: ex.label,
             date: ex.date,
-            raw: ex.raw || ex.date,
-            daysLeft: ex.daysLeft,
-            status: ex.status
+            raw: isMissingCert ? 'NON CERTIFICATO' : (ex.raw || ex.date),
+            daysLeft: isMissingCert ? -9999 : ex.daysLeft,
+            status: isMissingCert ? 'missing' : ex.status
           });
         });
       });
@@ -509,7 +514,7 @@
     function render() {
       const q = state.query.toLowerCase();
       const filtered = allItems.filter(function (item) {
-        if (state.status !== 'ALL' && item.status !== state.status) return false;
+        if (state.status !== 'ALL' && !(state.status === 'expired' && item.status === 'missing') && item.status !== state.status) return false;
         if (state.type !== 'ALL' && item.key !== state.type) return false;
         if (state.service !== 'ALL' && item.servizio !== state.service) return false;
         if (q) {
@@ -543,7 +548,7 @@
             '</div>' +
             '<div class="exp-detail">' +
               '<span class="exp-type">' + esc(it.label) + '</span>' +
-              '<span class="exp-date">' + esc(it.raw) + ' • ' + esc(formatDays(it.daysLeft)) + '</span>' +
+              '<span class="exp-date">' + (it.status === 'missing' ? 'Certificazione assente' : esc(it.raw) + ' • ' + esc(formatDays(it.daysLeft))) + '</span>' +
             '</div>' +
           '</article>'
         );
