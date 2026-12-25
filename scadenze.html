@@ -355,9 +355,9 @@
 
     <section class="kpi-grid" aria-label="Riepilogo scadenze">
       <button class="kpi k-expired" type="button" data-status="expired">
-        <div class="kpi-label">Scaduti</div>
+        <div class="kpi-label">Scaduti / Non cert.</div>
         <div class="kpi-val" id="kpiExpired">—</div>
-        <div class="kpi-hint">Azione immediata</div>
+        <div class="kpi-hint">Da certificare / azione</div>
       </button>
       <button class="kpi k-urgent" type="button" data-status="urgent30">
         <div class="kpi-label">Urgenti</div>
@@ -526,8 +526,10 @@
 
       document.getElementById('countText').textContent =
         filtered.length + (filtered.length === 1 ? ' voce visualizzata' : ' voci visualizzate');
-      document.getElementById('activeFilterText').textContent =
-        'Filtro stato: ' + (state.status === 'ALL' ? 'Tutti' : STATUS_LABEL[state.status]);
+      const activeLabel = state.status === 'ALL'
+        ? 'Tutti'
+        : (state.status === 'expired' ? 'SCADUTI / NON CERT.' : STATUS_LABEL[state.status]);
+      document.getElementById('activeFilterText').textContent = 'Filtro stato: ' + activeLabel;
 
       const container = document.getElementById('resultsContainer');
       if (!filtered.length) {
@@ -558,7 +560,14 @@
     function applyData(data) {
       rawData = data;
       allItems = buildItems(data);
-      updateKPIs(data.summary || {}, data.totalOperators || 0, data.updatedAt);
+      const liveSummary = { expired: 0, urgent30: 0, warning60: 0, ok: 0 };
+      allItems.forEach(function (it) {
+        if (it.status === 'expired' || it.status === 'missing') liveSummary.expired++;
+        else if (it.status === 'urgent30') liveSummary.urgent30++;
+        else if (it.status === 'warning60') liveSummary.warning60++;
+        else if (it.status === 'ok') liveSummary.ok++;
+      });
+      updateKPIs(liveSummary, data.totalOperators || 0, data.updatedAt);
       render();
     }
 
