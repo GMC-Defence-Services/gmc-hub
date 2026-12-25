@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "24/12/2026",
+  "updatedAt": "25/12/2026",
   "headQuarter": {
     "label": "Head Quarter",
     "phone": "+39065506631",
@@ -212,6 +212,18 @@
       "meta": "RISERVATO",
       "updated": "24/12/2026",
       "url": "./audit.html"
+    },
+    {
+      "id": "scadenze-operatori",
+      "categoria": "Strumenti di Campo",
+      "tipo": "tool",
+      "badge": "LIVE",
+      "highlight": true,
+      "titolo": "Scadenzario Operatori",
+      "descrizione": "Monitoraggio live da Google Fogli di contratti, visite mediche e certificazioni (BLSD, Antincendio, DM 2009, Preposto).",
+      "meta": "RISERVATO",
+      "updated": "25/12/2026",
+      "url": "./scadenze.html"
     }
   ]
 }

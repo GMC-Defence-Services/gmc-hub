@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scadenzario Operatori — GMC Hub</title>
+  <meta name="theme-color" content="#1e1e1e" />
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --surface: #262626;
+      --surface-alt: #2f2f2f;
+      --border: #3a3a3a;
+      --text: #f3f3f3;
+      --muted: #a6a6a6;
+      --accent: #ee001f;
+      --red: #ff4d5a;
+      --red-bg: rgba(238, 0, 31, 0.16);
+      --orange: #ff9f43;
+      --orange-bg: rgba(255, 159, 67, 0.16);
+      --amber: #feca57;
+      --amber-bg: rgba(254, 202, 87, 0.14);
+      --green: #2ed573;
+      --green-bg: rgba(46, 213, 115, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Header unificato 64px */
+    .gmc-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      background: #141414;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+    }
+    .header-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+    .header-brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .gmc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color .15s, background .15s;
+    }
+    .gmc-back-btn:hover { border-color: var(--accent); background: var(--surface-alt); }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .page-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    /* KPI Semaforo */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform .12s, border-color .15s, background .15s;
+    }
+    .kpi:hover { background: var(--surface-alt); }
+    .kpi.active { outline: 2px solid rgba(255,255,255,0.22); }
+    .kpi.k-expired { border-left-color: var(--red); }
+    .kpi.k-urgent { border-left-color: var(--orange); }
+    .kpi.k-warning { border-left-color: var(--amber); }
+    .kpi.k-ok { border-left-color: var(--green); }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+    .k-expired .kpi-val { color: var(--red); }
+    .k-urgent .kpi-val { color: var(--orange); }
+    .k-warning .kpi-val { color: var(--amber); }
+    .k-ok .kpi-val { color: var(--green); }
+    .kpi-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Controlli & Filtri */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .select-input {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #1c1c1c;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill:hover { color: var(--text); border-color: #555; }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Lista Card */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.s-expired { border-left-color: var(--red); }
+    .card.s-urgent30 { border-left-color: var(--orange); }
+    .card.s-warning60 { border-left-color: var(--amber); }
+    .card.s-ok { border-left-color: var(--green); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .op-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .op-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .b-expired { background: var(--red-bg); color: var(--red); }
+    .b-urgent30 { background: var(--orange-bg); color: var(--orange); }
+    .b-warning60 { background: var(--amber-bg); color: var(--amber); }
+    .b-ok { background: var(--green-bg); color: var(--green); }
+
+    .exp-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #323232;
+      font-size: 13px;
+    }
+    .exp-type { font-weight: 600; color: #e6e6e6; }
+    .exp-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="gmc-header">
+    <div class="header-inner">
+      <a class="header-brand" href="./index.html" aria-label="GMC Hub">
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence Services" />
+      </a>
+      <a class="gmc-back-btn" href="./index.html">← GMC Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="page-title">
+        <h1>Scadenzario Operatori</h1>
+        <p class="page-sub" id="lastSyncText">Lettura in corso dal foglio master…</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn" id="refreshBtn" type="button">↻ Aggiorna ora</button>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Riepilogo scadenze">
+      <button class="kpi k-expired" type="button" data-status="expired">
+        <div class="kpi-label">Scaduti</div>
+        <div class="kpi-val" id="kpiExpired">—</div>
+        <div class="kpi-hint">Azione immediata</div>
+      </button>
+      <button class="kpi k-urgent" type="button" data-status="urgent30">
+        <div class="kpi-label">Urgenti</div>
+        <div class="kpi-val" id="kpiUrgent">—</div>
+        <div class="kpi-hint">Entro 30 giorni</div>
+      </button>
+      <button class="kpi k-warning" type="button" data-status="warning60">
+        <div class="kpi-label">In scadenza</div>
+        <div class="kpi-val" id="kpiWarning">—</div>
+        <div class="kpi-hint">Tra 31 e 60 giorni</div>
+      </button>
+      <button class="kpi k-ok" type="button" data-status="ok">
+        <div class="kpi-label">Regolari</div>
+        <div class="kpi-val" id="kpiOk">—</div>
+        <div class="kpi-hint">Oltre 60 giorni</div>
+      </button>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Cerca operatore, servizio o tipo scadenza…" autocomplete="off" />
+        <select id="serviceFilter" class="select-input" aria-label="Filtra per servizio">
+          <option value="ALL">Tutti i servizi</option>
+        </select>
+      </div>
+      <div class="pill-row" id="typePills">
+        <button class="pill active" type="button" data-type="ALL">Tutte le voci</button>
+        <button class="pill" type="button" data-type="visitaMedica">Visita Medica</button>
+        <button class="pill" type="button" data-type="formazione">Formazione</button>
+        <button class="pill" type="button" data-type="blsd">BLSD</button>
+        <button class="pill" type="button" data-type="antincendio">Antincendio</button>
+        <button class="pill" type="button" data-type="dm2009">DM 2009</button>
+        <button class="pill" type="button" data-type="rlsRspp">RLS / RSPP</button>
+        <button class="pill" type="button" data-type="preposto">Preposto</button>
+        <button class="pill" type="button" data-type="contratto">Contratto</button>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="countText">0 voci visualizzate</span>
+      <span id="activeFilterText">Filtro stato: Tutti</span>
+    </div>
+
+    <section id="resultsContainer" class="cards-grid" aria-live="polite">
+      <div class="empty-state">Caricamento dati da Google Fogli…</div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzQmtZuxe3yGJ47gN_BBFVSHg515Z7GyoCu8Et7d7jnrP5OBDGMDbudfZkD_N9oKeDl/exec';
+    const API_TOKEN = 'GMC_SCADENZE_2026';
+    const CACHE_KEY = 'gmc_scadenze_cache_v1';
+
+    let rawData = null;
+    let allItems = [];
+    let state = {
+      status: 'ALL',     // ALL | expired | urgent30 | warning60 | ok
+      type: 'ALL',
+      service: 'ALL',
+      query: ''
+    };
+
+    const STATUS_ORDER = { expired: 0, urgent30: 1, warning60: 2, ok: 3 };
+    const STATUS_LABEL = {
+      expired: 'SCADUTO',
+      urgent30: 'URGENTE',
+      warning60: 'IN SCADENZA',
+      ok: 'REGOLARE'
+    };
+
+    function esc(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    function formatDays(days) {
+      if (days === null || days === undefined) return '';
+      if (days < 0) return 'Scaduto da ' + Math.abs(days) + ' gg';
+      if (days === 0) return 'Scade oggi';
+      return 'Tra ' + days + ' gg';
+    }
+
+    function formatTimestamp(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('it-IT', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function buildItems(data) {
+      const list = [];
+      const services = new Set();
+
+      (data.operators || []).forEach(function (op) {
+        const serv = (op.servizio || '').trim();
+        if (serv) services.add(serv);
+
+        (op.expiries || []).forEach(function (ex) {
+          // Ignora valori informativi non numerici/non datati (es. "///" o "INDETERMINATO")
+          if (!ex.date || !STATUS_LABEL[ex.status]) return;
+          list.push({
+            nomeCompleto: ((op.cognome || '') + ' ' + (op.nome || '')).trim(),
+            servizio: serv || 'N/D',
+            ore: op.ore || '',
+            key: ex.key,
+            label: ex.label,
+            date: ex.date,
+            raw: ex.raw || ex.date,
+            daysLeft: ex.daysLeft,
+            status: ex.status
+          });
+        });
+      });
+
+      list.sort(function (a, b) {
+        if (STATUS_ORDER[a.status] !== STATUS_ORDER[b.status]) {
+          return STATUS_ORDER[a.status] - STATUS_ORDER[b.status];
+        }
+        return (a.daysLeft ?? 99999) - (b.daysLeft ?? 99999);
+      });
+
+      const select = document.getElementById('serviceFilter');
+      const prev = select.value;
+      select.innerHTML = '<option value="ALL">Tutti i servizi</option>';
+      Array.from(services).sort().forEach(function (s) {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        select.appendChild(opt);
+      });
+      if (Array.from(services).includes(prev)) select.value = prev;
+
+      return list;
+    }
+
+    function updateKPIs(summary, totalOps, updatedAt) {
+      document.getElementById('kpiExpired').textContent = summary.expired ?? 0;
+      document.getElementById('kpiUrgent').textContent = summary.urgent30 ?? 0;
+      document.getElementById('kpiWarning').textContent = summary.warning60 ?? 0;
+      document.getElementById('kpiOk').textContent = summary.ok ?? 0;
+      document.getElementById('lastSyncText').textContent =
+        (totalOps || 0) + ' operatori • Aggiornato: ' + formatTimestamp(updatedAt);
+    }
+
+    function render() {
+      const q = state.query.toLowerCase();
+      const filtered = allItems.filter(function (item) {
+        if (state.status !== 'ALL' && item.status !== state.status) return false;
+        if (state.type !== 'ALL' && item.key !== state.type) return false;
+        if (state.service !== 'ALL' && item.servizio !== state.service) return false;
+        if (q) {
+          const hay = (item.nomeCompleto + ' ' + item.servizio + ' ' + item.label + ' ' + item.raw).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('countText').textContent =
+        filtered.length + (filtered.length === 1 ? ' voce visualizzata' : ' voci visualizzate');
+      document.getElementById('activeFilterText').textContent =
+        'Filtro stato: ' + (state.status === 'ALL' ? 'Tutti' : STATUS_LABEL[state.status]);
+
+      const container = document.getElementById('resultsContainer');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">Nessuna scadenza trovata con i filtri selezionati.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (it) {
+        const oreText = it.ore ? ' • ' + esc(it.ore) + 'h' : '';
+        return (
+          '<article class="card s-' + esc(it.status) + '">' +
+            '<div class="card-top">' +
+              '<div>' +
+                '<div class="op-name">' + esc(it.nomeCompleto) + '</div>' +
+                '<div class="op-meta">' + esc(it.servizio) + oreText + '</div>' +
+              '</div>' +
+              '<span class="badge b-' + esc(it.status) + '">' + esc(STATUS_LABEL[it.status]) + '</span>' +
+            '</div>' +
+            '<div class="exp-detail">' +
+              '<span class="exp-type">' + esc(it.label) + '</span>' +
+              '<span class="exp-date">' + esc(it.raw) + ' • ' + esc(formatDays(it.daysLeft)) + '</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function applyData(data) {
+      rawData = data;
+      allItems = buildItems(data);
+      updateKPIs(data.summary || {}, data.totalOperators || 0, data.updatedAt);
+      render();
+    }
+
+    async function loadData(force) {
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      btn.textContent = 'Aggiornamento…';
+
+      if (!force) {
+        try {
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached) applyData(JSON.parse(cached));
+        } catch (_) {}
+      }
+
+      try {
+        const res = await fetch(API_URL + '?token=' + encodeURIComponent(API_TOKEN), { cache: 'no-store' });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error((json && json.error) || 'Risposta non valida');
+        localStorage.setItem(CACHE_KEY, JSON.stringify(json));
+        applyData(json);
+      } catch (err) {
+        if (!rawData) {
+          document.getElementById('resultsContainer').innerHTML =
+            '<div class="empty-state">Errore nel caricamento dati: ' + esc(err.message || err) + '</div>';
+          document.getElementById('lastSyncText').textContent = 'Connessione non riuscita';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '↻ Aggiorna ora';
+      }
+    }
+
+    // Event listeners KPI (toggle)
+    document.querySelectorAll('.kpi').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const target = el.dataset.status;
+        if (state.status === target) {
+          state.status = 'ALL';
+        } else {
+          state.status = target;
+        }
+        document.querySelectorAll('.kpi').forEach(function (k) {
+          k.classList.toggle('active', k.dataset.status === state.status);
+        });
+        render();
+      });
+    });
+
+    // Event listeners pill tipo
+    document.querySelectorAll('#typePills .pill').forEach(function (el) {
+      el.addEventListener('click', function () {
+        state.type = el.dataset.type;
+        document.querySelectorAll('#typePills .pill').forEach(function (p) {
+          p.classList.toggle('active', p === el);
+        });
+        render();
+      });
+    });
+
+    document.getElementById('serviceFilter').addEventListener('change', function (e) {
+      state.service = e.target.value;
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function (e) {
+      state.query = e.target.value.trim();
+      render();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', function () {
+      loadData(true);
+    });
+
+    loadData(false);
+  </script>
+</body>
+</html>
