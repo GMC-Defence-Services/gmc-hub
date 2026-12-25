@@ -330,6 +330,16 @@
       color: var(--muted);
       font-size: 14px;
     }
+    .cert-actions { display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .cert-btn {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05); color: #e5e7eb; display: inline-flex; align-items: center; gap: 4px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .cert-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); }
+    .cert-btn.primary { border-color: rgba(238,0,31,0.45); color: #ffffff; }
+    .cert-btn.primary:hover { background: rgba(238,0,31,0.2); }
   </style>
 </head>
 <body>
@@ -468,6 +478,7 @@
           if (!isMissingCert && (!ex.date || !STATUS_LABEL[ex.status])) return;
 
           list.push({
+            cert: (op.certificates && op.certificates[exp.key]) ? op.certificates[exp.key] : null,
             nomeCompleto: ((op.cognome || '') + ' ' + (op.nome || '')).trim(),
             servizio: serv || 'N/D',
             ore: op.ore || '',
@@ -662,6 +673,15 @@
     });
 
     loadData(false);
+
+    function copyCertLink(btn, url) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(url).then(function () {
+        const old = btn.textContent;
+        btn.textContent = 'Copiato!';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      });
+    }
   </script>
 </body>
 </html>
