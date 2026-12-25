@@ -582,9 +582,11 @@
               '<span class="exp-type">' + esc(it.label) + '</span>' +
               '<span class="exp-date">' + (it.status === 'missing' ? 'Certificazione assente' : esc(it.raw) + ' • ' + esc(formatDays(it.daysLeft))) + '</span>' +
             '</div>' +
-          ((it.cert && it.cert.url && (it.status === 'ok' || it.status === 'warning60' || it.status === 'urgent30'))
+          ((it.cert && it.cert.url && (it.status === 'ok' || it.status === 'warning60' || it.status === 'urgent30' || it.status === 'expired'))
             ? '<div class="cert-actions">' +
-                '<a class="cert-btn primary" href="' + esc(it.cert.url) + '" target="_blank" rel="noopener noreferrer">Apri PDF</a>' +
+                '<a class="cert-btn' + (it.status === 'expired' ? '' : ' primary') + '" href="' + esc(it.cert.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  (it.status === 'expired' ? 'Apri PDF (scaduto)' : 'Apri PDF') +
+                '</a>' +
                 '<button class="cert-btn" type="button" onclick="copyCertLink(this, \'' + esc(it.cert.url) + '\')">Copia Link</button>' +
               '</div>'
             : '') +
