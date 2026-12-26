@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.2",
-  "note": "Aggiunto tasto Scarica sui certificati BLSD e Antincendio in Scadenzario."
+  "version": "2026-12-26.3",
+  "note": "Fix stampa PDF su fatturazione.html (colori header A4 e fallback WebView)"
 }

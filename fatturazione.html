@@ -149,9 +149,29 @@
     }
     .toast.show { opacity: 1; }
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       .btn-copy, .actions, .toast, .tag-pub { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; }
+      body { background: #fff !important; }
+      .topbar {
+        background: #1e1e1e !important;
+        border-bottom: 3px solid #ee001f !important;
+      }
+      .container { padding: 16px 0 !important; max-width: 100% !important; }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        border-left: 4px solid #ee001f !important;
+        break-inside: avoid;
+      }
+      .row { padding: 9px 0 !important; }
+      .footer { border-top: 1px solid #d1d5db !important; }
     }
   
 /* === GMC UNIFIED HEADER BACK BUTTON === */
@@ -281,7 +301,7 @@
     <div class="actions">
       <button id="btnCopyAll" class="btn-act btn-primary" type="button">Copia tutto</button>
       <a id="btnWa" class="btn-act btn-wa" target="_blank" rel="noopener">Invia via WhatsApp</a>
-      <button class="btn-act" type="button" onclick="window.print()">Stampa / PDF</button>
+      <button id="btnPrint" class="btn-act" type="button">Stampa / PDF</button>
     </div>
   </main>
 
@@ -325,6 +345,18 @@
     });
 
     document.getElementById("btnCopyAll").addEventListener("click", () => copy(fullText, "Tutti i dati copiati!"));
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      if (typeof window.print !== "function") {
+        showToast("Apri in Safari/Chrome per salvare il PDF");
+        return;
+      }
+      try {
+        window.print();
+      } catch (e) {
+        showToast("Apri in Safari/Chrome per salvare il PDF");
+      }
+    });
   </script>
 </body>
 </html>
