@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.5",
-  "note": "Fix PDF iOS PWA standalone: usa menu Condividi nativo iOS (Web Share API)"
+  "version": "2026-12-26.6",
+  "note": "Fix PDF iOS: pre-caricamento file per Web Share API sincrona (senza blocco gesture)"
 }

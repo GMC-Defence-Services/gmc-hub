@@ -346,48 +346,43 @@
 
     document.getElementById("btnCopyAll").addEventListener("click", () => copy(fullText, "Tutti i dati copiati!"));
 
-    const isIosStandalone =
-      window.navigator.standalone === true ||
-      (/iPhone|iPad|iPod/i.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches);
+    const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const pdfUrl = "./assets/dati-fatturazione-gmc.pdf";
+    let cachedPdfFile = null;
 
-    async function shareOrDownloadPdf() {
-      const pdfUrl = "./assets/dati-fatturazione-gmc.pdf";
-      try {
-        const res = await fetch(pdfUrl);
-        const blob = await res.blob();
-        const file = new File([blob], "Dati_Fatturazione_GMC_Defence.pdf", { type: "application/pdf" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
+    // Pre-carica il PDF all'apertura per non perdere la user gesture su iOS al click
+    fetch(pdfUrl)
+      .then(r => r.blob())
+      .then(blob => {
+        cachedPdfFile = new File([blob], "Dati_Fatturazione_GMC_Defence.pdf", { type: "application/pdf" });
+      })
+      .catch(() => {});
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      if (isIos) {
+        if (cachedPdfFile && navigator.canShare && navigator.canShare({ files: [cachedPdfFile] })) {
+          navigator.share({
+            files: [cachedPdfFile],
             title: "Dati di Fatturazione — GMC Defence Services S.r.l."
+          }).catch(err => {
+            if (err && err.name !== "AbortError") {
+              showToast("Apri in Safari per salvare o stampare il PDF");
+            }
           });
           return;
         }
-      } catch (e) {
-        if (e && e.name === "AbortError") return;
+        // Fallback iOS senza sostituzione della pagina
+        showToast("Apri in Safari (menu Condividi → Stampa/PDF)");
+        return;
       }
-      const a = document.createElement("a");
-      a.href = pdfUrl;
-      a.download = "Dati_Fatturazione_GMC_Defence.pdf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
 
-    document.getElementById("btnPrint").addEventListener("click", () => {
-      if (isIosStandalone) {
-        shareOrDownloadPdf();
-        return;
+      if (typeof window.print === "function") {
+        try {
+          window.print();
+          return;
+        } catch (e) {}
       }
-      if (typeof window.print !== "function") {
-        shareOrDownloadPdf();
-        return;
-      }
-      try {
-        window.print();
-      } catch (e) {
-        shareOrDownloadPdf();
-      }
+      window.open(pdfUrl, "_blank", "noopener");
     });
   </script>
 </body>
