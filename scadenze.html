@@ -587,6 +587,7 @@
                 '<a class="cert-btn' + (it.status === 'expired' ? '' : ' primary') + '" href="' + esc(it.cert.url) + '" target="_blank" rel="noopener noreferrer">' +
                   (it.status === 'expired' ? 'Apri PDF (scaduto)' : 'Apri PDF') +
                 '</a>' +
+                '<a class="cert-btn" href="' + esc(getCertDownloadUrl(it.cert.url)) + '" target="_blank" rel="noopener noreferrer">Scarica</a>' +
                 '<button class="cert-btn" type="button" onclick="copyCertLink(this, \'' + esc(it.cert.url) + '\')">Copia Link</button>' +
               '</div>'
             : '') +
@@ -681,6 +682,12 @@
     });
 
     loadData(false);
+
+    function getCertDownloadUrl(url) {
+      if (!url) return '';
+      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(m[1]) : url;
+    }
 
     function copyCertLink(btn, url) {
       if (!navigator.clipboard) return;
