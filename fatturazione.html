@@ -350,19 +350,43 @@
       window.navigator.standalone === true ||
       (/iPhone|iPad|iPod/i.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches);
 
+    async function shareOrDownloadPdf() {
+      const pdfUrl = "./assets/dati-fatturazione-gmc.pdf";
+      try {
+        const res = await fetch(pdfUrl);
+        const blob = await res.blob();
+        const file = new File([blob], "Dati_Fatturazione_GMC_Defence.pdf", { type: "application/pdf" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Dati di Fatturazione — GMC Defence Services S.r.l."
+          });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+      const a = document.createElement("a");
+      a.href = pdfUrl;
+      a.download = "Dati_Fatturazione_GMC_Defence.pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
     document.getElementById("btnPrint").addEventListener("click", () => {
       if (isIosStandalone) {
-        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
+        shareOrDownloadPdf();
         return;
       }
       if (typeof window.print !== "function") {
-        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
+        shareOrDownloadPdf();
         return;
       }
       try {
         window.print();
       } catch (e) {
-        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
+        shareOrDownloadPdf();
       }
     });
   </script>
