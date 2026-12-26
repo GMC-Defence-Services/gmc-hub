@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-26.3",
-  "note": "Fix stampa PDF su fatturazione.html (colori header A4 e fallback WebView)"
+  "version": "2026-12-26.4",
+  "note": "Fix PDF su iOS PWA standalone in fatturazione.html (apertura PDF statico)"
 }

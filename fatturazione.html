@@ -346,15 +346,23 @@
 
     document.getElementById("btnCopyAll").addEventListener("click", () => copy(fullText, "Tutti i dati copiati!"));
 
+    const isIosStandalone =
+      window.navigator.standalone === true ||
+      (/iPhone|iPad|iPod/i.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches);
+
     document.getElementById("btnPrint").addEventListener("click", () => {
+      if (isIosStandalone) {
+        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
+        return;
+      }
       if (typeof window.print !== "function") {
-        showToast("Apri in Safari/Chrome per salvare il PDF");
+        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
         return;
       }
       try {
         window.print();
       } catch (e) {
-        showToast("Apri in Safari/Chrome per salvare il PDF");
+        window.open("./assets/dati-fatturazione-gmc.pdf", "_blank", "noopener");
       }
     });
   </script>
